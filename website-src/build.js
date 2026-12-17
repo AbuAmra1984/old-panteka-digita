@@ -28,7 +28,7 @@ function header(active) {
 }
 const footer = `<div class="pattern" aria-hidden="true"></div>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><small>${DATA.CONFIG.cac}</small><br><em class="f-motto">Motto: ${DATA.CONFIG.motto}</em></p></div>
+<div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><a href="${DATA.CONFIG.youtube}" target="_blank" rel="noopener">YouTube: @oldpantekakaduna</a><br><small>${DATA.CONFIG.cac}</small><br><em class="f-motto">Motto: ${DATA.CONFIG.motto}</em></p></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
 <div><h4>Industry</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
 </div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>

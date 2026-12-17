@@ -11,6 +11,7 @@ const CONFIG = {
   address: 'Old Panteka Industry, Tudun Wada, Kaduna South Local Government Area, Kaduna State, Nigeria',
   cac: 'CAC/IT/No. 9183264',
   motto: 'Creativity, Productivity & Self Reliance',
+  youtube: 'https://www.youtube.com/@oldpantekakaduna',
 };
 const ASSOC = 'Old Panteka Industrial and Artisans Association, Kaduna';
 const LEADERS = [
@@ -127,6 +128,18 @@ const fig = (k, cls = '', opts = {}) => { const p = PHOTOS[k];
   return `<figure class="ph ${cls}"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${opts.eager ? '' : ' loading="lazy"'} width="${p.w}" height="${p.h}">${opts.nocap ? '' : `<figcaption><b>${p.alt}</b></figcaption>`}</figure>`; };
 
 const ownerFig = t => `<figure class="ph"><img src="assets/img/artisans/${OWNER_TRADE_PHOTOS[t[1]]}" alt="${t[1]} at Old Panteka Industry" loading="lazy"><figcaption><b>${t[1]}, Old Panteka</b></figcaption></figure>`;
+// Products made in Old Panteka (photos supplied by the Association).
+const PRODUCTS = [
+  ['pots', 'Aluminium cooking pots', 'Cast in Panteka from waste aluminium scrap.'],
+  ['stone-crusher', 'Stone crusher plant', 'Crushes stone to the size required, and is also used to extract gold from ore.'],
+  ['coal-stove', 'Coal stove with chimney', 'A coal stove with an attached chimney that carries the smoke away.'],
+  ['groundnut-oil-extractor', 'Groundnut oil extractor', 'Extracts oil from groundnuts.'],
+  ['milk-pasteuriser', 'Milk pasteuriser', 'Built for yoghurt processing.'],
+  ['seasoning-machine', 'Seasoning processing machine', 'For dry-season farmers processing tomato, pepper and similar crops.'],
+  ['seed-planter', 'Manual seed planter', 'A hand-operated planter for sowing seed.'],
+];
+const productCard = ([k, t, d]) => `<article class="trade-ph"><figure class="ph"><img src="assets/img/products/${k}.jpg" alt="${t}, made in Old Panteka" loading="lazy"></figure><div class="body"><div><h3>${t}</h3><p>${d}</p></div></div></article>`;
+
 const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t[1]] ? ownerFig(t) : fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div></article>`;
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
@@ -188,7 +201,7 @@ const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka
 
 const QUICK = [
   ['history.html', 'History', 'From scrap to skill since the late 1960s', 'melt1', 'news'],
-  ['activities.html', 'Trades & Activities', 'Fabrication, casting, timber, spare parts and more', 'weld', 'weld'],
+  ['activities.html', 'Trades & Activities', 'Fabrication, machines, casting, timber and more', 'weld', 'weld'],
   ['skills.html', 'Skills & Training', 'Apprenticeship, RPL and national qualifications', 'hasp7', 'skills'],
   ['news.html', 'News', 'Government and NBTE support for the industry', 'workers1', 'flag'],
   ['media.html', 'Media', 'Photo slideshow and gallery of the workshops', 'potcover', 'star'],
@@ -295,6 +308,9 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <h1>From scrap to skill</h1><p class="lead">For more than half a century, Old Panteka Industry has turned scrap into skill. This is its story, told from published sources.</p></div></section>
 
 <section class="section section-white"><div class="wrap"><div class="prose" style="margin:0 auto">
+<h2>Origin of the name</h2>
+<p>According to the Old Panteka Industrial and Artisans Association, the name <strong>Panteka</strong> comes from "Pan Taker". It is linked to a woman known as Panteka, who made solid aluminium pots in an area then known as <em>Yan Tinka</em>. Over time her name became the name of the whole area, a reminder of the pot-making and metalwork from which it grew.</p>
+<p>The Association dates its beginning to around <strong>1967</strong>, when a small cluster of scrap metal traders, blacksmiths, carpenters and local pot-makers gathered around the Yan Tinka site. It has since grown into thousands of shops and dozens of specialised sections, drawing buyers from across Nigeria and from neighbouring West and Central African countries.</p>
 <h2>How it began</h2>
 <p>The industry began with traders in scrap and second-hand goods. A 2017 report in the <em>Nigerian Tribune</em> says it "began when customers started dealing in scraps and second hand goods in an open space" in the state capital, and that it was established in <strong>1969</strong>.[[R2]] The industry's chairman told the paper that it "started with few members" about 200 metres from where it stands today.[[R2]]</p>
 <p>A 2019 article gives <strong>1967</strong>. It describes the site as first a place where scrap metal and second-hand spare parts were brought and traded.[[R1]] In 2022, the chairman of the industry's development association dated the association's establishment to <strong>1970</strong>.[[R3]]</p>
@@ -338,6 +354,11 @@ pages.push({ file: 'activities.html', active: 'activities', title: 'Trades & Act
 
 <section class="section"><div class="wrap"><div class="kicker">The trades</div><h2>What Old Panteka makes</h2>
 <div class="grid g3" style="margin-top:32px">${trades.map(t => tradeCard(icon, t)).join('')}</div>
+</div></section>
+
+<section class="section section-white" id="made-in-panteka"><div class="wrap"><div class="kicker">Recent work</div><h2>Made in Panteka</h2>
+<p class="lead">Machines and equipment recently built by Old Panteka artisans for farmers, food processors and homes.</p>
+<div class="grid g3" style="margin-top:32px">${PRODUCTS.map(productCard).join('')}</div>
 </div></section>
 
 <section class="section section-white"><div class="wrap"><div class="kicker">Gallery</div><h2>At work in Old Panteka</h2>
@@ -432,8 +453,9 @@ pages.push({ file: 'contact.html', active: 'contact', title: 'Contact | Old Pant
 <div>
 <div class="contact-item"><div class="icon-wrap">${icon('pin')}</div><div><b>Address</b><p>${CONFIG.address}</p></div></div>
 <div class="contact-item"><div class="icon-wrap">${icon('briefcase')}</div><div><b>Association office</b><p>${CONFIG.office}</p></div></div>
-<div class="contact-item"><div class="icon-wrap">${icon('phone')}</div><div><b>Phone (management)</b><p>${CONFIG.phones.map(n => `<a href="tel:+234${n.replace(/\s/g, '').slice(1)}">${n}</a>`).join('<br>')}</p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('phone')}</div><div><b>Phone and WhatsApp</b><p>${CONFIG.phones.map(n => `<a href="tel:+234${n.replace(/\s/g, '').slice(1)}">${n}</a>`).join('<br>')}</p></div></div>
 <div class="contact-item"><div class="icon-wrap">${icon('chat')}</div><div><b>Email</b><p><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('camera')}</div><div><b>YouTube</b><p><a href="${CONFIG.youtube}" target="_blank" rel="noopener">@oldpantekakaduna</a></p></div></div>
 <div class="contact-item"><div class="icon-wrap">${icon('verified')}</div><div><b>Registration</b><p>${ASSOC}<br>${CONFIG.cac}</p></div></div>
 <div class="btn-row" style="margin-top:28px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Old+Panteka+Market+Tudun+Wada+Kaduna" target="_blank" rel="noopener">${icon('pin')} Open in Google Maps</a></div>
 </div>
