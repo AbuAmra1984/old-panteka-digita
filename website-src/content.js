@@ -27,6 +27,15 @@ const LEADERS = [
   // Hidden until name and office are supplied:
   // { img: 'leader-02.jpg', name: '', role: '', pos: '50% 20%' },
 ];
+// OWNER PHOTOS: put a real photo of Old Panteka in website/assets/img/artisans/ and name it here.
+// It replaces the Commons photo on that trade's card (Home and Trades pages). Leave '' to keep the current photo.
+const OWNER_TRADE_PHOTOS = {
+  'Agricultural machinery': '',        // e.g. 'thresher.jpg'
+  'Mechanical & auto engineering': '', // e.g. 'auto-workshop.jpg'
+  'Poultry equipment': '',             // e.g. 'poultry-cages.jpg'
+  'Metal fabrication & welding': '', 'Aluminium casting': '', 'Scrap recovery & recycling': '', 'Spare parts': '',
+  'Carpentry, joinery & timber': '', 'Building trades & materials': '', 'Bread tins & baking pans': '', 'Blacksmithing & tools': '',
+};
 // ---------------------------------------------------------------
 
 const PHOTOS_RAW = require('./photos');
@@ -115,7 +124,8 @@ const credit = k => { const p = PHOTOS[k]; return `Photo: <a href="${p.page}" ta
 const fig = (k, cls = '', opts = {}) => { const p = PHOTOS[k];
   return `<figure class="ph ${cls}"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${opts.eager ? '' : ' loading="lazy"'} width="${p.w}" height="${p.h}"><figcaption>${opts.nocap ? '' : `<b>${p.alt}</b>`}${credit(k)}</figcaption></figure>`; };
 
-const tradeCard = (icon, t) => `<article class="trade-ph">${fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p><span class="src">Source ${t[3]}</span></div></div></article>`;
+const ownerFig = t => `<figure class="ph"><img src="assets/img/artisans/${OWNER_TRADE_PHOTOS[t[1]]}" alt="${t[1]} at Old Panteka Market" loading="lazy"><figcaption><b>${t[1]}, Old Panteka</b>Photo: Old Panteka Industrial and Artisan Association, Kaduna</figcaption></figure>`;
+const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t[1]] ? ownerFig(t) : fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p><span class="src">Source ${t[3]}</span></div></div></article>`;
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
