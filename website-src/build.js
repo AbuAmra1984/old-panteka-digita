@@ -13,7 +13,7 @@ const NAV = [
   ['index', 'Home'], ['about', 'About'], ['history', 'History'], ['activities', 'Trades & Activities'],
   ['skills', 'Skills & Training'], ['news', 'News'], ['leadership', 'Leadership'], ['contact', 'Contact'],
 ];
-const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/mark.svg" alt="" width="48" height="48"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
+const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/logo.jpg" alt="Old Panteka Market logo" width="48" height="48"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
 
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@ function page(file, active, title, desc, body) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/logo.jpg">
 <link rel="stylesheet" href="assets/site.css"></head><body>
 ${sprite}${header(active)}<main id="main">${expand(body)}</main>${footer}</body></html>`;
   fs.writeFileSync(path.join(OUT, file), html);

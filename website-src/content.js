@@ -120,7 +120,7 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <div class="btn-row"><a class="btn" href="history.html">Discover our history ${icon('arrow')}</a><a class="btn btn-ghost" href="activities.html">Trades &amp; activities</a></div></div>
 <div class="hero-art">${HERO_ART}</div></div></section>
 
-<div class="endorse-band"><div class="wrap"><img src="assets/img/mark.svg" alt="" width="60" height="60" style="border-radius:8px;background:none"><p><b>Old Panteka Industrial and Artisan Association, Kaduna</b>Connecting skills, innovation, enterprise and opportunity</p>
+<div class="endorse-band"><div class="wrap"><img src="assets/img/logo.jpg" alt="Old Panteka Market logo" width="60" height="60"><p><b>Old Panteka Industrial and Artisan Association, Kaduna</b>Connecting skills, innovation, enterprise and opportunity</p>
 <div class="chips"><span class="chip">${icon('weld', 'icon-sm')} Manufacturing</span><span class="chip">${icon('skills', 'icon-sm')} Skills</span><span class="chip">${icon('briefcase', 'icon-sm')} Enterprise</span></div></div></div>
 
 <section class="section section-white"><div class="wrap split">
