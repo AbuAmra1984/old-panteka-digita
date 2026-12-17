@@ -124,3 +124,12 @@ Source: the Association's official letterhead, supplied by the owner (assets kep
   - Auditor General → **Auditor**.
   - Full names now used: Nasiru Muhammad Ladan; Salihu Ibrahim Babawo.
   - New officers: Garba Muhammad (Vice Chairman), Aminu Ibrahim (Organizing Secretary), Kabiru Adam (Welfare), Aliyu Ibrahim Yamagi (Youth Leader), Aliyu Abdullahi (P.R.O.).
+
+## Name and motto, December 2026 (owner direction)
+
+- The owner confirmed that the executive titles taken from the letterhead are correct.
+- The site name is now **"Old Panteka"**. "Digital" has been dropped from the brand, the page titles, the footer and the body text.
+- The Association's motto, **"Creativity, Productivity & Self Reliance"** (exactly as on the letterhead), now appears in three places:
+  - under the name in the header,
+  - in a motto band under the home-page hero,
+  - in the footer.

@@ -1,4 +1,4 @@
-// Old Panteka Digital — static website generator (first edition, no database).
+// Old Panteka — static website generator (first edition, no database).
 // Usage: node website-src/build.js   → writes ../website/*.html
 const fs = require('fs'), path = require('path');
 const ICONS = require('./icons');
@@ -16,7 +16,7 @@ const NAV = [
   ['index', 'Home'], ['about', 'About'], ['history', 'History'], ['activities', 'Trades & Activities'],
   ['skills', 'Skills & Training'], ['news', 'News'], ['media', 'Media'], ['leadership', 'Leadership'], ['contact', 'Contact'],
 ];
-const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/opiaa-logo.png" alt="Logo of the Old Panteka Industrial and Artisans Association, Kaduna" width="44" height="54"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
+const brand = `<a class="brand" href="index.html" aria-label="Old Panteka — home"><img src="assets/img/opiaa-logo.png" alt="Logo of the Old Panteka Industrial and Artisans Association, Kaduna" width="44" height="54"><span><b>Old Panteka</b><i>${DATA.CONFIG.motto}</i></span></a>`;
 
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
@@ -28,10 +28,10 @@ function header(active) {
 }
 const footer = `<div class="pattern" aria-hidden="true"></div>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><small>${DATA.CONFIG.cac} · Motto: ${DATA.CONFIG.motto}</small></p></div>
+<div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><small>${DATA.CONFIG.cac}</small><br><em class="f-motto">Motto: ${DATA.CONFIG.motto}</em></p></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
 <div><h4>Market</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
-</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna · Old Panteka Digital</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
+</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
 <script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
 <script src="assets/site.js?v=${V_JS}" defer></script>`;
 

@@ -508,3 +508,18 @@ p{margin:0 0 1em}
 .leader .initials{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--steel),var(--ink));color:var(--brass);font-family:var(--font-display);font-weight:800;font-size:3.2rem;letter-spacing:.04em}
 .leader .motto{font-family:var(--font-serif);font-style:italic;color:var(--green);margin:0}
 .site-footer small{opacity:.8}
+
+/* ===== Name "Old Panteka" + motto ===== */
+.brand i{letter-spacing:.04em;font-size:.62rem;text-transform:none;font-weight:600;white-space:nowrap}
+.motto-band{background:#14213D;color:#fff;border-top:3px solid var(--green);border-bottom:3px solid var(--green)}
+.motto-band .wrap{display:flex;align-items:center;justify-content:center;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;text-align:center}
+.motto-band img{width:34px;height:41px;object-fit:contain;background:#fff;border-radius:4px;padding:2px}
+.motto-band span{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.motto-band b{font-family:var(--font-display);font-size:clamp(1.05rem,.9rem + .8vw,1.45rem);letter-spacing:.01em}
+.f-motto{font-style:normal;color:var(--brass);font-weight:600}
+@media (max-width:420px){.brand i{font-size:.56rem}}
+.main-nav a{white-space:nowrap}
+@media (max-width:1360px) and (min-width:1081px){.main-nav a{padding-left:7px;padding-right:7px;font-size:.88rem}.brand i{display:none}}
+.brand{margin-right:28px}
+.brand i{font-family:var(--font-body);font-size:.7rem;letter-spacing:0;font-weight:600}
+@media (max-width:1360px) and (min-width:1081px){.brand i{display:block;font-size:.62rem}.brand{margin-right:16px}}

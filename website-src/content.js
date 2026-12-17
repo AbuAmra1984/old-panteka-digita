@@ -1,4 +1,4 @@
-// Content for the Old Panteka Digital website (first edition).
+// Content for the Old Panteka website (first edition).
 // Edit the CONFIG and LEADERS blocks below, then run: node website-src/build.js
 // Every factual claim carries a [[Rn]] source tag that links to the Sources list on the History page.
 
@@ -74,8 +74,8 @@ const refs = {
   N2: ['National Board for Technical Education, NBTE 2024/25 Compendium (p. 66)', 'https://web.nbte.gov.ng/sites/default/files/2025-08/NBTE%2024_25%20Compendium%20v.3_compressed.pdf'],
   N3: ['Education Monitor News, "NBTE Donates ICT Equipment to Panteka Centre to Boost Digital Literacy in Kaduna"', 'https://educationmonitornews.com/nbte-donates-ict-equipment-to-panteka-centre-to-boost-digital-literacy-in-kaduna/'],
   N4: ['Daily Trust, "Kaduna\'s Old Panteka market now vocational training centre – NBTE"', 'https://dailytrust.com/kadunas-old-panteka-market-now-vocational-training-centre-nbte/'],
-  N5: ['NBTE digital portal, public Skills Centre record 106114 (link supplied by Old Panteka Digital; trade list being confirmed)', 'https://www.digitalnbte.nbte.gov.ng/Public/Institutions/106114'],
-  ASSOC: ['Old Panteka Industrial and Artisans Association, Kaduna: information supplied to Old Panteka Digital, December 2026', ''],
+  N5: ['NBTE digital portal, public Skills Centre record 106114 (link supplied by the Association; trade list being confirmed)', 'https://www.digitalnbte.nbte.gov.ng/Public/Institutions/106114'],
+  ASSOC: ['Old Panteka Industrial and Artisans Association, Kaduna: information supplied by the Association, December 2026', ''],
 };
 const order = ['R2', 'R1', 'R3', 'R9', 'R10', 'R41', 'R42', 'R44', 'R51', 'R52', 'R16', 'R21', 'R17', 'R23', 'R26', 'R28', 'R29', 'R33', 'R38', 'N1', 'N2', 'N3', 'N4', 'N5', 'ASSOC'];
 
@@ -198,7 +198,7 @@ const QUICK = [
 const pages = [];
 
 // ---------------- HOME ----------------
-pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | Made by hand. Made in Old Panteka.',
+pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka | Made by hand. Made in Old Panteka.',
   desc: 'The digital home of Old Panteka Market, Kaduna: history, trades, skills and the people who make it work.',
   body: (D, icon) => `
 <section class="home-hero">${bg('melt')}<div class="wrap">
@@ -211,8 +211,10 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="Senator Uba Sani, Executive Governor of Kaduna State" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
 <figcaption><small>Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
 <figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Executive Chairman</span></div>
-<figcaption><small>Executive Chairman, Old Panteka Industrial and Artisans Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Motto: ${CONFIG.motto}</i></figcaption></figure>
+<figcaption><small>Executive Chairman, Old Panteka Industrial and Artisans Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Barka da zuwa · Welcome to Old Panteka</i></figcaption></figure>
 </div></div></section>
+
+<div class="motto-band"><div class="wrap"><img src="assets/img/opiaa-logo.png" alt="" width="34" height="41"><span>Motto</span><b>${CONFIG.motto}</b></div></div>
 
 <section class="section-tight"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Explore</div><h2>Discover Old Panteka</h2></div></div>
@@ -246,8 +248,8 @@ pages.push({ file: 'media.html', active: 'media', title: 'Media | Old Panteka Ma
 </div></section>`});
 
 // ---------------- ABOUT ----------------
-pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Digital',
-  desc: 'About Old Panteka Market, the Old Panteka Industrial and Artisans Association, Kaduna and the Old Panteka Digital platform.',
+pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Market',
+  desc: 'About Old Panteka Market, the Old Panteka Industrial and Artisans Association, Kaduna and this website.',
   body: (D, icon) => `
 <section class="page-hero">${bg('workers2')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / About</div><div class="kicker">About</div>
 <h1>A market of makers</h1><p class="lead">Old Panteka is where Kaduna's informal technology, manufacturing and apprenticeship traditions meet.</p></div></section>
@@ -258,13 +260,13 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 <p>Its leadership describes a market of <strong>38 zones and sections</strong>, each with its own trades.[[R28,R3]] Inside the market, workshops are also known by their "lines", such as 1st Line and Tinker Line.[[ASSOC]]</p>
 <h2>The Old Panteka Industrial and Artisans Association</h2>
 <p>The Old Panteka Industrial and Artisans Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, institutions and partners on the market's development.</p>
-<h2>Old Panteka Digital</h2>
-<p>Old Panteka Digital is the market's digital home. It has two purposes: to win <strong>global recognition</strong> for Old Panteka's skills and products, and to make the daily work of its artisans and traders <strong>easier</strong>.</p>
+<h2>This website</h2>
+<p>This website is the market's home online. It has two purposes: to win <strong>global recognition</strong> for Old Panteka's skills and products, and to make the daily work of its artisans and traders <strong>easier</strong>.</p>
 <p>It brings together three things:</p>
 <ul><li><strong>Commerce:</strong> artisans, businesses, products and services.</li>
 <li><strong>Skills:</strong> apprenticeship, industrial attachment and training opportunities.</li>
 <li><strong>Institutions:</strong> the market's history, leadership, news and partnerships.</li></ul>
-<p>Qualifications are awarded by NBTE-recognised bodies and institutions; Old Panteka Digital connects artisans and learners to them.</p>
+<p>Qualifications are awarded by NBTE-recognised bodies and institutions; the Association connects artisans and learners to them.</p>
 </div>
 <div><div class="split-photo">${fig('bandsaw3')}</div>
 <div class="grid" style="margin-top:24px">
@@ -274,7 +276,7 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 </div></div></div></section>
 
 <section class="section on-dark"><div class="wrap">
-<div class="kicker">Old Panteka Digital</div><h2>Building the market's digital future</h2>
+<div class="kicker">Online</div><h2>Building the market's digital future</h2>
 <p class="lead">This website is the first step. Each phase brings more of the market online, so customers, students and partners anywhere in the world can find Old Panteka's skills and products.</p>
 <div class="grid g4" style="margin-top:36px">
 <div class="phase now"><div class="num">PHASE 1 · NOW</div><h3>Website</h3><p>History, trades and activities, skills, news, media and leadership.</p></div>
@@ -381,13 +383,13 @@ pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | 
 <li>NBTE has granted Old Panteka the status of a <strong>full-fledged Training Centre</strong>.[[R9,N4]] NBTE's online portal holds a public Skills Centre record for Panteka.[[N5]]</li>
 <li>NBTE has equipped the <strong>Panteka ICT Training Centre</strong> with computers, a printer and internet access.[[N3]]</li>
 <li>In August 2025 the <strong>Federal Government</strong> announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</li></ul>
-<p>Qualifications are awarded by NBTE-recognised bodies and institutions; Old Panteka Digital connects artisans and learners to them.</p>
+<p>Qualifications are awarded by NBTE-recognised bodies and institutions; the Association connects artisans and learners to them.</p>
 </div>
 <div><blockquote class="quote">"The largest informal technology hub in Africa."<cite>Prof. Idris Muhammad Bugaje, Executive Secretary, NBTE [[R9]]</cite></blockquote>
 <div class="split-photo" style="margin-top:28px">${fig('hasp15')}</div></div></div></section>
 
 <section class="section"><div class="wrap"><div class="kicker">Opportunities</div><h2>Ways to learn at Old Panteka</h2>
-<p class="lead">Online applications open in the next phase of Old Panteka Digital. Until then, please contact the Association.</p>
+<p class="lead">Online applications open in the next phase of this website. Until then, please contact the Association.</p>
 <div class="grid g4" style="margin-top:32px">
 <div class="card"><div class="icon-wrap">${icon('people')}</div><h3>Apprenticeship</h3><p>Learn a trade with a master craftsman in the market.</p></div>
 <div class="card"><div class="icon-wrap">${icon('skills')}</div><h3>SIWES &amp; industrial attachment</h3><p>Practical placements for polytechnic and university students.</p></div>
