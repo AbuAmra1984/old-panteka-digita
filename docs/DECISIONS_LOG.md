@@ -102,3 +102,25 @@ Records every project-owner approval and decision. Nothing listed as "open" may 
   - All sources and the photo credits required by CC BY-SA 4.0 are listed once under "Sources & credits" on the History page, linked from every footer.
   - The research claim register (docs/HISTORICAL_RESEARCH.md) is unchanged, so every statement remains traceable.
 - **Wording kept in normal text:** the "we don't award qualifications" point now reads as a plain sentence on the About and Skills pages.
+
+## Association letterhead applied, December 2026
+
+Source: the Association's official letterhead, supplied by the owner (assets kept out of the repository).
+
+- **Name:** "Old Panteka Industrial and Artisans Association, Kaduna", now used site-wide (was "Artisan").
+- **Registration:** CAC/IT/No. 9183264.
+- **Motto:** "Creativity, Productivity & Self Reliance".
+- **Contact details:**
+  - Office: No. 65 Old Panteka Market, Enugu Road, Kaduna.
+  - Management phones: 08023729125, 08033201227, 08034504006.
+  - Email: oldpanteka1@gmail.com.
+  - These are now shown on the Contact page, in the footer and in the top bar.
+- **Logo:** the Association's O.P.I.A.A logo (cropped from the letterhead) replaces the earlier market-development emblem in the header, footer and favicon.
+  - The source is low resolution. A high-resolution original is still wanted.
+- **Executive council:** the leadership page now lists all 13 officers as printed on the letterhead. Officers without a photo show their initials.
+- **Changes from what the owner told us earlier:**
+  - Chairman → **Executive Chairman**.
+  - "Abubakar Bala, Secretary General" → **Abubakar Bala Magaji, Assistant Secretary General**. The Secretary General is **Jaafar Usman**.
+  - Auditor General → **Auditor**.
+  - Full names now used: Nasiru Muhammad Ladan; Salihu Ibrahim Babawo.
+  - New officers: Garba Muhammad (Vice Chairman), Aminu Ibrahim (Organizing Secretary), Kabiru Adam (Welfare), Aliyu Ibrahim Yamagi (Youth Leader), Aliyu Abdullahi (P.R.O.).

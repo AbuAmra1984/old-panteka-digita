@@ -16,11 +16,11 @@ const NAV = [
   ['index', 'Home'], ['about', 'About'], ['history', 'History'], ['activities', 'Trades & Activities'],
   ['skills', 'Skills & Training'], ['news', 'News'], ['media', 'Media'], ['leadership', 'Leadership'], ['contact', 'Contact'],
 ];
-const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/logo.jpg" alt="Old Panteka Market logo" width="48" height="48"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
+const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/opiaa-logo.png" alt="Logo of the Old Panteka Industrial and Artisans Association, Kaduna" width="44" height="54"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
 
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>${icon('pin', 'icon-sm')} Old Panteka Market · Tudun Wada, Kaduna South, Kaduna State</span><span class="hide-sm">Barka da zuwa · Welcome</span></div></div>
+<div class="topbar"><div class="wrap"><span>${icon('pin', 'icon-sm')} Old Panteka Market · Tudun Wada, Kaduna South, Kaduna State</span><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></div></div>
 <header class="site-header"><div class="wrap">${brand}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}</button>
 <nav class="main-nav" id="nav" aria-label="Main"><ul>${NAV.map(([k, t]) => `<li><a href="${k}.html"${k === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
@@ -28,10 +28,10 @@ function header(active) {
 }
 const footer = `<div class="pattern" aria-hidden="true"></div>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div>${brand.replace('class="brand"', 'class="brand"')}<p>Connecting Skills, Innovation, Enterprise and Opportunity. The digital home of Old Panteka Market, Kaduna, one of Nigeria's best-known centres of indigenous technical skill.</p></div>
+<div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><small>${DATA.CONFIG.cac} · Motto: ${DATA.CONFIG.motto}</small></p></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
 <div><h4>Market</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
-</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisan Association, Kaduna · Old Panteka Digital</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
+</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna · Old Panteka Digital</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
 <script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
 <script src="assets/site.js?v=${V_JS}" defer></script>`;
 
@@ -48,7 +48,7 @@ function page(file, active, title, desc, body) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/logo.jpg">
+<meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/opiaa-logo.png">
 <link rel="stylesheet" href="assets/site.css?v=${V_CSS}"></head><body>
 ${sprite}${header(active)}<main id="main">${expand(body)}</main>${footer}</body></html>`;
   fs.writeFileSync(path.join(OUT, file), html);

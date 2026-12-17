@@ -4,28 +4,30 @@
 
 // ---------- EDIT HERE: contact details & leadership ----------
 const CONFIG = {
-  phone: '',        // e.g. '+234 800 000 0000'  (leave '' to hide)
-  email: '',        // e.g. 'info@oldpanteka.ng' (leave '' to hide)
+  // From the Association's official letterhead (December 2026)
+  phones: ['0802 372 9125', '0803 320 1227', '0803 450 4006'],
+  email: 'oldpanteka1@gmail.com',
+  office: 'No. 65 Old Panteka Market, Enugu Road, Kaduna',
   address: 'Old Panteka Market, Tudun Wada, Kaduna South Local Government Area, Kaduna State, Nigeria',
+  cac: 'CAC/IT/No. 9183264',
+  motto: 'Creativity, Productivity & Self Reliance',
 };
+const ASSOC = 'Old Panteka Industrial and Artisans Association, Kaduna';
 const LEADERS = [
-  // name: '' shows "Name to be added"; role: '' shows "Office to be confirmed"
-  { img: 'leader-01.jpg', name: 'Alhaji Nasiru Adamu', role: 'Chairman', pos: '50% 25%', featured: true,
-    bio: 'Chairman, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-05.jpg', name: 'Nasiru M. Ladan', role: 'Deputy Chairman', pos: '50% 35%',
-    bio: 'Deputy Chairman, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-04.jpg', name: 'Abubakar Bala', role: 'Secretary General', pos: '50% 30%',
-    bio: 'Secretary General, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-03.jpg', name: 'Murtala Usman', role: 'Financial Secretary', pos: '50% 12%',
-    bio: 'Financial Secretary, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-07.jpg', name: 'Salihu Ibrahim', role: 'Treasurer', pos: '50% 20%',
-    bio: 'Treasurer, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-08.jpg', name: 'Muhammad Sani Idris', role: 'Auditor General', pos: '50% 15%',
-    bio: 'Auditor General, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  { img: 'leader-09.jpg', name: 'Suwaiba Muhammad', role: 'Women Leader', pos: '50% 30%',
-    bio: 'Women Leader, Old Panteka Industrial and Artisan Association, Kaduna.' },
-  // Hidden until name and office are supplied:
-  // { img: 'leader-02.jpg', name: '', role: '', pos: '50% 20%' },
+  // As listed on the Association's letterhead. img: '' shows initials until a photo is supplied.
+  { img: 'leader-01.jpg', name: 'Alhaji Nasiru Adamu', role: 'Executive Chairman', pos: '50% 25%', featured: true },
+  { img: 'leader-05.jpg', name: 'Nasiru Muhammad Ladan', role: 'Deputy Chairman', pos: '50% 35%' },
+  { img: '', name: 'Garba Muhammad', role: 'Vice Chairman' },
+  { img: '', name: 'Jaafar Usman', role: 'Secretary General' },
+  { img: 'leader-04.jpg', name: 'Abubakar Bala Magaji', role: 'Assistant Secretary General', pos: '50% 30%' },
+  { img: 'leader-03.jpg', name: 'Murtala Usman', role: 'Financial Secretary', pos: '50% 12%' },
+  { img: 'leader-07.jpg', name: 'Salihu Ibrahim Babawo', role: 'Treasurer', pos: '50% 20%' },
+  { img: 'leader-08.jpg', name: 'Muhammad Sani Idris', role: 'Auditor', pos: '50% 15%' },
+  { img: '', name: 'Aminu Ibrahim', role: 'Organizing Secretary' },
+  { img: '', name: 'Kabiru Adam', role: 'Welfare Officer' },
+  { img: '', name: 'Aliyu Ibrahim Yamagi', role: 'Youth Leader' },
+  { img: 'leader-09.jpg', name: 'Suwaiba Muhammad', role: 'Women Leader', pos: '50% 30%' },
+  { img: '', name: 'Aliyu Abdullahi', role: 'Public Relations Officer' },
 ];
 // OWNER PHOTOS: put a real photo of Old Panteka in website/assets/img/artisans/ and name it here.
 // It replaces the Commons photo on that trade's card (Home and Trades pages). Leave '' to keep the current photo.
@@ -73,7 +75,7 @@ const refs = {
   N3: ['Education Monitor News, "NBTE Donates ICT Equipment to Panteka Centre to Boost Digital Literacy in Kaduna"', 'https://educationmonitornews.com/nbte-donates-ict-equipment-to-panteka-centre-to-boost-digital-literacy-in-kaduna/'],
   N4: ['Daily Trust, "Kaduna\'s Old Panteka market now vocational training centre – NBTE"', 'https://dailytrust.com/kadunas-old-panteka-market-now-vocational-training-centre-nbte/'],
   N5: ['NBTE digital portal, public Skills Centre record 106114 (link supplied by Old Panteka Digital; trade list being confirmed)', 'https://www.digitalnbte.nbte.gov.ng/Public/Institutions/106114'],
-  ASSOC: ['Old Panteka Industrial and Artisan Association, Kaduna: information supplied to Old Panteka Digital, December 2026', ''],
+  ASSOC: ['Old Panteka Industrial and Artisans Association, Kaduna: information supplied to Old Panteka Digital, December 2026', ''],
 };
 const order = ['R2', 'R1', 'R3', 'R9', 'R10', 'R41', 'R42', 'R44', 'R51', 'R52', 'R16', 'R21', 'R17', 'R23', 'R26', 'R28', 'R29', 'R33', 'R38', 'N1', 'N2', 'N3', 'N4', 'N5', 'ASSOC'];
 
@@ -208,8 +210,8 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <div class="vips">
 <figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="Senator Uba Sani, Executive Governor of Kaduna State" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
 <figcaption><small>Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
-<figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Chairman</span></div>
-<figcaption><small>Chairman, Old Panteka Industrial and Artisan Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Barka da zuwa · Welcome to Old Panteka</i></figcaption></figure>
+<figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Executive Chairman</span></div>
+<figcaption><small>Executive Chairman, Old Panteka Industrial and Artisans Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Motto: ${CONFIG.motto}</i></figcaption></figure>
 </div></div></section>
 
 <section class="section-tight"><div class="wrap">
@@ -245,7 +247,7 @@ pages.push({ file: 'media.html', active: 'media', title: 'Media | Old Panteka Ma
 
 // ---------------- ABOUT ----------------
 pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Digital',
-  desc: 'About Old Panteka Market, the Old Panteka Industrial and Artisan Association, Kaduna and the Old Panteka Digital platform.',
+  desc: 'About Old Panteka Market, the Old Panteka Industrial and Artisans Association, Kaduna and the Old Panteka Digital platform.',
   body: (D, icon) => `
 <section class="page-hero">${bg('workers2')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / About</div><div class="kicker">About</div>
 <h1>A market of makers</h1><p class="lead">Old Panteka is where Kaduna's informal technology, manufacturing and apprenticeship traditions meet.</p></div></section>
@@ -254,8 +256,8 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 <div class="prose"><h2>Old Panteka Market</h2>
 <p>Old Panteka Market is in Tudun Wada, in the Kaduna South Local Government Area of Kaduna State.[[R41]] It grew from clusters of artisans and apprentices "mostly in the business of trading in used metals"[[R9]] into a working community of fabricators, welders, foundry workers, carpenters, technicians and traders.</p>
 <p>Its leadership describes a market of <strong>38 zones and sections</strong>, each with its own trades.[[R28,R3]] Inside the market, workshops are also known by their "lines", such as 1st Line and Tinker Line.[[ASSOC]]</p>
-<h2>The Old Panteka Industrial and Artisan Association</h2>
-<p>The Old Panteka Industrial and Artisan Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, institutions and partners on the market's development.</p>
+<h2>The Old Panteka Industrial and Artisans Association</h2>
+<p>The Old Panteka Industrial and Artisans Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, institutions and partners on the market's development.</p>
 <h2>Old Panteka Digital</h2>
 <p>Old Panteka Digital is the market's digital home. It has two purposes: to win <strong>global recognition</strong> for Old Panteka's skills and products, and to make the daily work of its artisans and traders <strong>easier</strong>.</p>
 <p>It brings together three things:</p>
@@ -321,7 +323,7 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <p>The information on this website is drawn from the published sources listed below. Figures such as numbers of shops or apprentices are as stated by the people quoted. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
 <ol class="sources">${D.order.map(id => `<li id="src-${id}">${D.refs[id][0]}${D.refs[id][1] ? ` · <a href="${D.refs[id][1]}" rel="noopener" target="_blank">${D.refs[id][1].replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>` : ''}</li>`).join('')}</ol>
 <div class="prose" id="photo-credits" style="margin-top:48px"><div class="kicker">Photo credits</div><h2>Photographs</h2>
-<p>The workshop photographs on this website were taken in Old Panteka Market by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of Governor Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisan Association, Kaduna.</p></div>
+<p>The workshop photographs on this website were taken in Old Panteka Market by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of Governor Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisans Association, Kaduna.</p></div>
 <ul class="credits-list">${Object.values(PHOTOS_RAW).filter((p, i, a) => a.findIndex(q => q.page === p.page) === i).map(p => `<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a>: ${p.artist}, ${p.lic}</li>`).join('')}</ul>
 </div></section>`});
 
@@ -407,28 +409,30 @@ pages.push({ file: 'news.html', active: 'news', title: 'News | Old Panteka Marke
 
 // ---------------- LEADERSHIP ----------------
 pages.push({ file: 'leadership.html', active: 'leadership', title: 'Leadership | Old Panteka Market',
-  desc: 'The leadership of Old Panteka Market and the Old Panteka Industrial and Artisan Association, Kaduna.',
+  desc: 'The leadership of Old Panteka Market and the Old Panteka Industrial and Artisans Association, Kaduna.',
   body: (D, icon) => `
 <section class="page-hero">${bg('leaderpic')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Leadership</div><div class="kicker">Leadership &amp; governance</div>
-<h1>The people who lead the market</h1><p class="lead">Old Panteka Market is led by the Old Panteka Industrial and Artisan Association, Kaduna, working with zone and line leaders across the market.</p></div></section>
-<section class="section"><div class="wrap"><div class="leaders">${LEADERS.map(l => `<article class="leader${l.featured ? ' featured' : ''}"><div class="photo"><img src="assets/img/${l.img}" alt="Portrait of ${l.name || 'a market leader'}" style="object-position:${l.pos}" loading="lazy"></div><div class="body"><div class="role">${l.role || 'Office to be confirmed'}</div><h3 style="margin-top:8px">${l.name || 'Name to be added'}</h3>${l.bio ? `<p class="mb-0" style="color:var(--slate)">${l.bio}</p>` : ''}</div></article>`).join('')}</div></div></section>
+<h1>The people who lead the market</h1><p class="lead">Old Panteka Market is led by the Old Panteka Industrial and Artisans Association, Kaduna, working with zone and line leaders across the market.</p></div></section>
+<section class="section"><div class="wrap"><div class="kicker">Executive council</div><h2>The Association's executives</h2>
+<div class="leaders" style="margin-top:28px">${LEADERS.map(l => `<article class="leader${l.featured ? ' featured' : ''}"><div class="photo">${l.img ? `<img src="assets/img/${l.img}" alt="Portrait of ${l.name}" style="object-position:${l.pos}" loading="lazy">` : `<span class="initials" aria-hidden="true">${l.name.replace(/^Alhaji /, '').split(' ').slice(0, 2).map(w => w[0]).join('')}</span>`}</div><div class="body"><div class="role">${l.role}</div><h3 style="margin-top:8px">${l.name}</h3>${l.featured ? `<p style="color:var(--slate)">${l.role}, ${ASSOC}.</p><p class="motto">“${CONFIG.motto}”</p>` : ''}</div></article>`).join('')}</div></div></section>
 <section class="section section-white"><div class="wrap split">
 <div><div class="kicker">Governance</div><h2>How the market is organised</h2>
-<p>The Old Panteka Industrial and Artisan Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, educational institutions and partners on the market's development. The market is organised into zones and lines, each with its own trades.[[R28,ASSOC]]</p></div>
+<p>The Old Panteka Industrial and Artisans Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, educational institutions and partners on the market's development. The market is organised into zones and lines, each with its own trades.[[R28,ASSOC]]</p></div>
 <div class="split-photo">${fig('workers1')}</div></div></section>`});
 
 // ---------------- CONTACT ----------------
 pages.push({ file: 'contact.html', active: 'contact', title: 'Contact | Old Panteka Market',
-  desc: 'Contact the Old Panteka Industrial and Artisan Association, Kaduna.',
+  desc: 'Contact the Old Panteka Industrial and Artisans Association, Kaduna.',
   body: (D, icon) => `
 <section class="page-hero">${bg('lumber')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Contact</div><div class="kicker">Contact</div>
-<h1>Visit or contact us</h1><p class="lead">For partnerships, training, media, customer and investment enquiries, contact the Old Panteka Industrial and Artisan Association, Kaduna.</p></div></section>
+<h1>Visit or contact us</h1><p class="lead">For partnerships, training, media, customer and investment enquiries, contact the Old Panteka Industrial and Artisans Association, Kaduna.</p></div></section>
 <section class="section section-white"><div class="wrap split" style="align-items:start">
 <div>
 <div class="contact-item"><div class="icon-wrap">${icon('pin')}</div><div><b>Address</b><p>${CONFIG.address}</p></div></div>
-${CONFIG.phone ? `<div class="contact-item"><div class="icon-wrap">${icon('phone')}</div><div><b>Phone</b><p><a href="tel:${CONFIG.phone.replace(/\s/g, '')}">${CONFIG.phone}</a></p></div></div>` : ''}
-${CONFIG.email ? `<div class="contact-item"><div class="icon-wrap">${icon('chat')}</div><div><b>Email</b><p><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p></div></div>` : ''}
-<div class="contact-item"><div class="icon-wrap">${icon('people')}</div><div><b>In person</b><p>Visit the Association's offices at Old Panteka Market.</p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('briefcase')}</div><div><b>Association office</b><p>${CONFIG.office}</p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('phone')}</div><div><b>Phone (management)</b><p>${CONFIG.phones.map(n => `<a href="tel:+234${n.replace(/\s/g, '').slice(1)}">${n}</a>`).join('<br>')}</p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('chat')}</div><div><b>Email</b><p><a href="mailto:${CONFIG.email}">${CONFIG.email}</a></p></div></div>
+<div class="contact-item"><div class="icon-wrap">${icon('verified')}</div><div><b>Registration</b><p>${ASSOC}<br>${CONFIG.cac}</p></div></div>
 <div class="btn-row" style="margin-top:28px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Old+Panteka+Market+Tudun+Wada+Kaduna" target="_blank" rel="noopener">${icon('pin')} Open in Google Maps</a></div>
 </div>
 <div class="grid">
@@ -437,4 +441,4 @@ ${CONFIG.email ? `<div class="contact-item"><div class="icon-wrap">${icon('chat'
 <div class="card"><div class="icon-wrap">${icon('news')}</div><h3>Media &amp; history</h3><p>Help us document the market's history with documents, photographs and memories.</p></div>
 </div></div></section>`});
 
-module.exports = { refs, order, pages, CONFIG, LEADERS, PHOTOS };
+module.exports = { refs, order, pages, CONFIG, LEADERS, PHOTOS, ASSOC };
