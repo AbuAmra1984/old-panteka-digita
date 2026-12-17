@@ -1,0 +1,57 @@
+<!--{"title":"Admin — Overview","shell":"admin"}-->
+<div class="admin-shell">
+  <aside class="admin-side" id="admin-side" aria-label="Back-office navigation">
+    <a class="brand" href="admin.html">{{mark}}<span class="brand-word"><b>Old Panteka</b><i>BACK-OFFICE</i></span></a>
+    <nav>
+      <a href="admin.html" aria-current="page">{{icon:chart:icon-sm}} Overview</a>
+      <div class="grp">Queues</div>
+      <a href="#verify">{{icon:verified:icon-sm}} Verification <span class="count">7</span></a>
+      <a href="#assisted">{{icon:agent:icon-sm}} Assisted sign-ups <span class="count">3</span></a>
+      <a href="#moderation">{{icon:flag:icon-sm}} Reports &amp; moderation <span class="count">2</span></a>
+      <a href="#skills">{{icon:skills:icon-sm}} SIWES approvals</a>
+      <div class="grp">Content (CMS)</div>
+      <a href="#content">{{icon:news:icon-sm}} News &amp; events</a>
+      <a href="#content">{{icon:history:icon-sm}} History &amp; claims register</a>
+      <a href="#content">{{icon:shield:icon-sm}} Leadership</a>
+      <div class="grp">Data</div>
+      <a href="#users">{{icon:people:icon-sm}} Users &amp; roles</a>
+      <a href="#content">{{icon:market:icon-sm}} Listings</a>
+      <a href="#audit">{{icon:doc:icon-sm}} Audit log</a>
+      <a href="#audit">{{icon:settings:icon-sm}} Settings</a>
+    </nav>
+  </aside>
+  <div>
+    <header class="admin-top">
+      <div class="row"><button class="icon-btn admin-menu-btn" type="button" aria-label="Menu" data-toggle="#admin-side" aria-expanded="false">{{icon:menu}}</button><span class="env-flag">STAGING · SAMPLE DATA</span></div>
+      <div class="row"><a class="icon-btn" href="#moderation" aria-label="Notifications">{{icon:bell}}</a><span class="meta hide-sm">Sample Officer · Verification Officer · 2FA on</span><a class="btn btn-sm btn-ghost" href="index.html">{{icon:logout:icon-sm}} Sign out</a></div>
+    </header>
+    <main class="admin-main" id="main">
+      <div class="row between mb-5"><div><h1 class="mb-0">Overview</h1><p class="meta mb-0">Back-office · separate from public navigation · role-based access</p></div><a class="btn" href="assisted.html">{{icon:agent:icon-sm}} Register an artisan (desk)</a></div>
+      <div class="grid g-4 mb-5">
+        <div class="stat-tile"><span class="lbl">Pending verification</span><div class="val">7</div><span class="meta">oldest 3 days (sample)</span></div>
+        <div class="stat-tile"><span class="lbl">New enquiries (7d)</span><div class="val">142</div><span class="delta">▲ 12% sample</span></div>
+        <div class="stat-tile"><span class="lbl">Live listings</span><div class="val">318</div><span class="meta">sample</span></div>
+        <div class="stat-tile"><span class="lbl">SIWES requests</span><div class="val">5</div><span class="meta">2 awaiting coordinator</span></div>
+      </div>
+      <div class="grid g-12 mb-5">
+        <section class="panel span-8" id="verify"><div class="panel-head"><h2>Verification queue</h2><div class="row"><select class="select" style="min-height:36px;width:auto" aria-label="Filter"><option>All trades</option></select><a class="btn btn-sm btn-ghost" href="#verify">Export</a></div></div>
+          <div class="table-wrap" style="border:0;border-radius:0"><table class="data"><thead><tr><th>Business</th><th>Trade</th><th>Line</th><th>Source</th><th>Evidence</th><th>Status</th><th></th></tr></thead><tbody>
+            <tr><td><b>Sample Casting Works</b><br><span class="meta">+234 80* *** 1234</span></td><td>Aluminium casting</td><td>TBC</td><td>Self</td><td>3 photos</td><td><span class="badge badge-pending">Visit needed</span></td><td><a class="btn btn-sm" href="#verify">Review</a></td></tr>
+            <tr><td><b>Sample Smithy</b><br><span class="meta">+234 70* *** 9876</span></td><td>Blacksmithing</td><td>TBC</td><td><span class="badge badge-assisted">Desk</span></td><td>Visited ✓</td><td><span class="badge badge-info">Ready</span></td><td><a class="btn btn-sm" href="#verify">Approve</a></td></tr>
+            <tr><td><b>Sample Bakery Tins</b><br><span class="meta">+234 90* *** 5555</span></td><td>Sheet metal</td><td>TBC</td><td>Self</td><td>1 photo</td><td><span class="badge badge-danger">Info missing</span></td><td><a class="btn btn-sm btn-ghost" href="#verify">Ask</a></td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="panel span-4"><div class="panel-head"><h2>Enquiries, last 6 weeks</h2></div><div class="panel-body"><div class="bar-chart" role="img" aria-label="Sample bar chart of weekly enquiries"><span style="height:40%"></span><span style="height:55%"></span><span style="height:48%"></span><span style="height:70%"></span><span style="height:66%"></span><span style="height:88%"></span></div><div class="bar-labels"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div><p class="meta mt-4 mb-0">Sample data.</p></div></section>
+      </div>
+      <div class="grid g-12">
+        <section class="panel span-6" id="assisted"><div class="panel-head"><h2>Assisted sign-ups awaiting artisan SMS confirmation</h2></div><div class="panel-body stack">
+          <div class="enquiry"><div><span class="who">Sample Artisan D</span><p class="what">Registered by Sample Officer · Tinker Line · code sent 2h ago</p></div><div class="row"><a class="btn btn-sm btn-ghost" href="#assisted">Resend code</a><a class="btn btn-sm btn-ghost" href="#assisted">Call</a></div></div>
+          <div class="enquiry"><div><span class="who">Sample Artisan E</span><p class="what">Registered by Sample Officer · 1st Line · voice-call code requested</p></div><div class="row"><a class="btn btn-sm btn-ghost" href="#assisted">Resend code</a></div></div>
+        </div></section>
+        <section class="panel span-6" id="content"><div class="panel-head"><h2>Content awaiting approval</h2></div><div class="panel-body"><div class="table-wrap"><table class="data" style="min-width:0"><thead><tr><th>Item</th><th>Type</th><th>Claim status</th></tr></thead><tbody><tr><td>History: Origins section</td><td>Page</td><td><span class="claim claim-unv">2 unverified</span></td></tr><tr><td>Leadership: portraits</td><td>Media</td><td><span class="badge badge-pending">Consent pending</span></td></tr><tr><td>Sample news article</td><td>News</td><td><span class="claim claim-rep">Sourced</span></td></tr></tbody></table></div></div></section>
+      </div>
+      <section class="panel mt-5" id="audit"><div class="panel-head"><h2>Audit log (latest)</h2></div><div class="panel-body"><ul class="meta" style="margin:0;padding-left:18px"><li>[time] Sample Officer created account “Sample Artisan D” (assisted)</li><li>[time] Sample Moderator hid listing #1042 (reported: duplicate)</li><li>[time] Super Admin changed role of Sample Editor → Content Editor</li></ul></div></section>
+      <span id="moderation"></span><span id="skills"></span><span id="users"></span>
+    </main>
+  </div>
+</div>

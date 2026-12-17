@@ -1,0 +1,50 @@
+<!--{"title":"Marketplace","active":"market"}-->
+<section class="page-head"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Marketplace</li></ol></nav>
+  <span class="kicker">Marketplace</span>
+  <h1>Buy direct from the workshop.</h1>
+  <p class="lede">Products and made-to-order work from Old Panteka artisans. Enquire, call or WhatsApp the maker directly — no middlemen. Phase 1 is enquiry-only; no online payments.</p>
+  <form class="hero-search mt-5" action="search.html" role="search"><label class="sr-only" for="mq">Search marketplace</label><input class="input" id="mq" type="search" placeholder="Search e.g. ‘poultry feeder’, ‘bread tin’"><button class="btn" type="submit">{{icon:search}} Search</button></form>
+</div></section>
+
+<section class="section-tight"><div class="wrap">
+  <div class="chip-row" role="group" aria-label="Categories" style="margin-bottom:24px">
+    <button class="chip is-on" data-chip aria-pressed="true">{{icon:grid:icon-sm}} All</button>
+    <button class="chip" data-chip>{{icon:coop:icon-sm}} Poultry &amp; agro</button>
+    <button class="chip" data-chip>{{icon:pot:icon-sm}} Aluminium pots</button>
+    <button class="chip" data-chip>{{icon:tray:icon-sm}} Bakery tins</button>
+    <button class="chip" data-chip>{{icon:weld:icon-sm}} Welding &amp; gates</button>
+    <button class="chip" data-chip>{{icon:anvil:icon-sm}} Tools</button>
+    <button class="chip" data-chip>{{icon:car:icon-sm}} Spare parts</button>
+    <button class="chip" data-chip>{{icon:recycle:icon-sm}} Scrap &amp; recycling</button>
+  </div>
+  <div class="layout-filter">
+    <aside class="filters" id="filters" aria-label="Filters">
+      <h2>Filter</h2>
+      <fieldset><legend>Type</legend><label class="check"><input type="checkbox" checked> Products</label><label class="check"><input type="checkbox" checked> Services &amp; repairs</label><label class="check"><input type="checkbox"> Made to order</label></fieldset>
+      <fieldset><legend>Trust</legend><label class="check"><input type="checkbox"> Verified sellers only</label></fieldset>
+      <fieldset><legend>Price</legend><label class="check"><input type="radio" name="p"> Under ₦10,000</label><label class="check"><input type="radio" name="p"> ₦10,000 – ₦100,000</label><label class="check"><input type="radio" name="p"> Over ₦100,000</label><label class="check"><input type="radio" name="p"> Call for price</label></fieldset>
+      <fieldset><legend>Market line / section</legend><label class="check"><input type="checkbox"> 1st Line</label><label class="check"><input type="checkbox"> Tinker Line</label><label class="check"><input type="checkbox"> Other lines (list pending OPMDA)</label></fieldset>
+      <button class="btn btn-block btn-dark mt-4" type="button">Show results</button>
+    </aside>
+    <div>
+      <div class="toolbar">
+        <p class="mb-0"><b>9</b> sample listings</p>
+        <div class="row"><button class="btn btn-sm btn-ghost filter-btn" type="button" data-toggle="#filters" aria-expanded="false" aria-controls="filters">{{icon:filter:icon-sm}} Filters</button><label class="sr-only" for="sort">Sort</label><select class="select" id="sort"><option>Most relevant</option><option>Newest</option><option>Price: low to high</option><option>Verified first</option></select></div>
+      </div>
+      <div class="grid g-3">
+<article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|coop}}<div class="card-body"><span class="trade-line">Poultry equipment</span><h3><a href="product.html">Galvanised poultry feeder, 10 kg</a></h3><span class="loc">{{icon:pin}} Sample Poultry Equipment Works · 1st Line</span></div><div class="card-foot"><span class="price">₦8,500 <small>/ unit</small></span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|coop}}<div class="card-body"><span class="trade-line">Poultry equipment</span><h3><a href="product.html">Battery cage, 96-bird (made to order)</a></h3><span class="loc">{{icon:pin}} Sample Poultry Equipment Works · 1st Line</span></div><div class="card-foot"><span class="price">From ₦— <small>quote</small></span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|coop}}<div class="card-body"><span class="trade-line">Poultry equipment</span><h3><a href="product.html">Egg incubator, 264-egg (made to order)</a></h3><span class="loc">{{icon:pin}} Sample Agro Fabricators · Line TBC</span></div><div class="card-foot"><span class="price">Call for price</span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|pot}}<div class="card-body"><span class="trade-line">Aluminium casting</span><h3><a href="product.html">Cast aluminium pot, set of 3</a></h3><span class="loc">{{icon:pin}} Sample Casting Works · Line TBC</span></div><div class="card-foot"><span class="price">Call for price</span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|tray}}<div class="card-body"><span class="trade-line">Sheet metal</span><h3><a href="product.html">Bread tin / baking pan, 2 lb</a></h3><span class="loc">{{icon:pin}} Sample Bakery Tins · Line TBC</span></div><div class="card-foot"><span class="price">₦2,000 <small>/ unit</small></span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|weld}}<div class="card-body"><span class="trade-line">Welding &amp; fabrication</span><h3><a href="product.html">Steel security gate, custom size</a></h3><span class="loc">{{icon:pin}} Sample Fabrication Works · Tinker Line</span></div><div class="card-foot"><span class="price">Quote on visit</span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|anvil}}<div class="card-body"><span class="trade-line">Blacksmithing</span><h3><a href="product.html">Farm hoe heads, pack of 10</a></h3><span class="loc">{{icon:pin}} Sample Smithy · Line TBC</span></div><div class="card-foot"><span class="price">₦6,000 <small>/ pack</small></span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|car}}<div class="card-body"><span class="trade-line">Auto spare parts</span><h3><a href="product.html">Used gearbox, tested (sample)</a></h3><span class="loc">{{icon:pin}} Sample Spare Parts · Line TBC</span></div><div class="card-foot"><span class="price">Call for price</span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+<article class="card"><div class="badges"><span class="badge badge-sample">Sample</span></div>{{ph:ratio-4x3|product shot to be supplied by seller|recycle}}<div class="card-body"><span class="trade-line">Metal recycling</span><h3><a href="product.html">Sorted aluminium scrap, per kg</a></h3><span class="loc">{{icon:pin}} Sample Metal Recyclers · Line TBC</span></div><div class="card-foot"><span class="price">₦— <small>/ kg</small></span><span class="btn btn-sm btn-chat">{{icon:chat:icon-sm}} Ask</span></div></article>
+      </div>
+      <nav class="pagination" aria-label="Pages"><span aria-current="page">1</span><a href="marketplace.html">2</a><a href="marketplace.html">3</a><a href="marketplace.html" aria-label="Next page">{{icon:chevron:icon-sm}}</a></nav>
+      <div class="empty mt-6">{{icon:search}}<h3>Empty state example: no results for “gold-plated anvil”</h3><p class="meta">Try a simpler word, remove a filter, or ask the help desk to find a maker for you.</p><div class="btn-row" style="justify-content:center"><a class="btn btn-ghost" href="marketplace.html">Clear filters</a><a class="btn btn-chat" href="about.html#contact">{{icon:chat}} Ask the help desk</a></div></div>
+    </div>
+  </div>
+</div></section>

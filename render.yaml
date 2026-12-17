@@ -1,0 +1,20 @@
+# Render Blueprint: Old Panteka Digital (static website, first edition)
+services:
+  - type: web
+    name: old-panteka-digital
+    runtime: static
+    buildCommand: node website-src/build.js
+    staticPublishPath: ./website
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800

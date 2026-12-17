@@ -1,0 +1,14 @@
+<div class="swatch"><div class="chipc" style="background:#0F1A2B;color:#fff">#0F1A2B</div><div class="sw-meta"><b>Gear Navy</b> <code>--ink</code><br>Text, dark surfaces · 15.5:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#1C2A40;color:#fff">#1C2A40</div><div class="sw-meta"><b>Steel</b> <code>--steel</code><br>Dark raised surface</div></div>
+<div class="swatch"><div class="chipc" style="background:#4F5562;color:#fff">#4F5562</div><div class="sw-meta"><b>Slate</b> <code>--slate</code><br>Muted text · 6.6:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#7A808C;color:#fff">#7A808C</div><div class="sw-meta"><b>Rule</b> <code>--rule</code><br>Input borders · 3.97:1 on white</div></div>
+<div class="swatch"><div class="chipc" style="background:#E8E0D2;color:#0F1A2B">#E8E0D2</div><div class="sw-meta"><b>Sand</b> <code>--sand</code><br>Hairlines, alt surface</div></div>
+<div class="swatch"><div class="chipc" style="background:#F5F1EA;color:#0F1A2B">#F5F1EA</div><div class="sw-meta"><b>Ash</b> <code>--ash</code><br>Page background</div></div>
+<div class="swatch"><div class="chipc" style="background:#C2410C;color:#fff">#C2410C</div><div class="sw-meta"><b>Molten</b> <code>--molten</code><br>Primary action · white 5.18:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#9A3209;color:#fff">#9A3209</div><div class="sw-meta"><b>Molten deep</b> <code>--molten-deep</code><br>Hover / pressed</div></div>
+<div class="swatch"><div class="chipc" style="background:#FF7A2E;color:#0F1A2B">#FF7A2E</div><div class="sw-meta"><b>Ember</b> <code>--ember</code><br>Accent on navy only · 6.7:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#D9A441;color:#0F1A2B">#D9A441</div><div class="sw-meta"><b>Brass</b> <code>--brass</code><br>Heritage accent on navy · 7.8:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#13703F;color:#fff">#13703F</div><div class="sw-meta"><b>Arewa green</b> <code>--green</code><br>Verified, success, WhatsApp · 6.15:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#0B4FB8;color:#fff">#0B4FB8</div><div class="sw-meta"><b>Arc blue</b> <code>--arc</code><br>Links, info · 6.6:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#B42318;color:#fff">#B42318</div><div class="sw-meta"><b>Danger</b> <code>--danger</code><br>Errors · 6.6:1 on white</div></div>
+<div class="swatch"><div class="chipc" style="background:#8A5A00;color:#fff">#8A5A00</div><div class="sw-meta"><b>Caution</b> <code>--caution</code><br>Pending, warnings · 5.9:1</div></div>

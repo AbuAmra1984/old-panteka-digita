@@ -1,0 +1,39 @@
+<!--{"title":"Assisted registration (help desk)","active":"","bottom":"dashboard","bodyClass":""}-->
+<section class="dash-head"><div class="wrap row between">
+  <div><p class="meta mb-0" style="color:var(--on-dark-2)">Market help desk · officer mode</p><h1>Register an artisan</h1><span class="badge badge-assisted">{{icon:agent}} Assisted registration</span> <span class="badge badge-sample">Sample</span></div>
+  <a class="btn btn-ghost-light" href="admin.html">Open back-office queue</a>
+</div></section>
+<section class="section-tight"><div class="wrap">
+  <p class="meta">For help-desk officers registering artisans who can’t or prefer not to self-register. Designed for a shared tablet or phone at the desk. The artisan keeps ownership: they confirm by SMS code and can take over the account any time.</p>
+  <div class="grid g-4">
+    <div class="flow-card">
+      <ol class="stepper"><li class="current">Person</li><li>Business</li><li>Photos</li><li>Consent</li></ol>
+      <p class="big-q">Who is the artisan?</p>
+      <div class="field"><label for="a-name">Full name</label><input class="input" id="a-name" value="Sample Artisan"></div>
+      <div class="field"><label for="a-phone">Their phone number</label><div class="input-group"><span class="prefix">+234</span><input class="input" id="a-phone" inputmode="tel"></div></div>
+      <div class="field"><span class="label">Language</span><div class="chip-row"><button class="chip is-on" type="button" data-chip>Hausa</button><button class="chip" type="button" data-chip>English</button><button class="chip" type="button" data-chip>Pidgin</button></div></div>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper"><li class="done">Person</li><li class="current">Business</li><li>Photos</li><li>Consent</li></ol>
+      <p class="big-q">Trade &amp; location</p>
+      <div class="choice-grid cols-2" data-single><button class="choice is-selected" type="button">{{icon:weld}}Welding</button><button class="choice" type="button">{{icon:pot}}Casting</button><button class="choice" type="button">{{icon:coop}}Poultry eq.</button><button class="choice" type="button">{{icon:car}}Parts</button></div>
+      <div class="field mt-4"><label for="a-line">Market line</label><select class="select" id="a-line"><option>Tinker Line</option><option>1st Line</option><option>Other (list pending OPMDA)</option></select></div>
+      <div class="field"><label for="a-shop">Shop number</label><input class="input" id="a-shop" inputmode="numeric"></div>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper"><li class="done">Person</li><li class="done">Business</li><li class="current">Photos</li><li>Consent</li></ol>
+      <p class="big-q">Photos</p>
+      <div class="photo-drop" style="min-height:180px"><span class="cam">{{icon:camera}}</span><b>Shop front &amp; 3 products</b></div>
+      <label class="check mt-4"><input type="checkbox" checked> Officer visited the shop in person (enables Verified)</label>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper"><li class="done">Person</li><li class="done">Business</li><li class="done">Photos</li><li class="current">Consent</li></ol>
+      <p class="big-q">Artisan confirms</p>
+      <p class="meta">Read aloud (or play audio) what will be published, then send a code to the artisan’s phone.</p>
+      <button class="audio-hint" type="button" data-listen>{{icon:speaker:icon-sm}} Play consent message (Hausa)</button>
+      <div class="otp mt-4" role="group" aria-label="Code from artisan's phone"><input aria-label="Digit 1" maxlength="1"><input aria-label="Digit 2" maxlength="1"><input aria-label="Digit 3" maxlength="1"><input aria-label="Digit 4" maxlength="1"></div>
+      <button class="btn btn-lg btn-block mt-4" type="button">{{icon:check}} Confirm &amp; create</button>
+      <p class="hint mt-4 mb-0">Logged as “Registered by: Sample Officer, help desk” in the audit trail.</p>
+    </div>
+  </div>
+</div></section>

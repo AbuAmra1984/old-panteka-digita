@@ -1,0 +1,38 @@
+<!--{"title":"Sign in / Register","active":"","bottom":"dashboard"}-->
+<section class="section-tight"><div class="wrap">
+  <nav class="breadcrumb light" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Sign in / Register</li></ol></nav>
+  <div class="row between mb-5"><div><span class="kicker">One account, phone first</span><h1 style="font-size:var(--t-3xl)">Sign in or register</h1><p class="meta mb-0">The same 3 steps for new and returning users. Prototype shows all steps side by side; the real flow is one step per screen.</p></div><button class="audio-hint" type="button" data-listen>{{icon:speaker:icon-sm}} Listen in Hausa</button></div>
+  <div class="grid g-3">
+    <div class="flow-card">
+      <ol class="stepper" aria-label="Progress"><li class="current">Phone</li><li>Code</li><li>You</li></ol>
+      <span class="step-label">Step 1 of 3</span>
+      <p class="big-q">Your phone number</p>
+      <div class="field"><label class="sr-only" for="l-phone">Phone number</label><div class="input-group"><span class="prefix">🇳🇬 +234</span><input class="input input-xl" id="l-phone" inputmode="tel" autocomplete="tel" placeholder="801 234 5678"></div><span class="hint">We will send a 6-digit code by SMS. No password needed.</span></div>
+      <button class="btn btn-lg btn-block" type="button">Send code {{icon:arrow}}</button>
+      <p class="hint mt-4 mb-0">Prefer email? <a href="login.html">Use email instead</a> · Need help? <a href="about.html#contact">Visit the market help desk</a></p>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper" aria-label="Progress"><li class="done">Phone</li><li class="current">Code</li><li>You</li></ol>
+      <span class="step-label">Step 2 of 3</span>
+      <p class="big-q">Enter the code</p>
+      <p class="meta">Sent to +234 801 *** 5678</p>
+      <div class="otp" role="group" aria-label="6-digit code"><input aria-label="Digit 1" inputmode="numeric" maxlength="1" value="4"><input aria-label="Digit 2" inputmode="numeric" maxlength="1" value="7"><input aria-label="Digit 3" inputmode="numeric" maxlength="1" value="1"><input aria-label="Digit 4" inputmode="numeric" maxlength="1"><input aria-label="Digit 5" inputmode="numeric" maxlength="1"><input aria-label="Digit 6" inputmode="numeric" maxlength="1"></div>
+      <p class="hint mt-4">Didn’t get it? Resend in 0:42 · <a href="login.html">Get a voice call instead</a></p>
+      <button class="btn btn-lg btn-block" type="button">Confirm {{icon:check}}</button>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper" aria-label="Progress"><li class="done">Phone</li><li class="done">Code</li><li class="current">You</li></ol>
+      <span class="step-label">Step 3 of 3 · new users only</span>
+      <p class="big-q">What brings you here?</p>
+      <div class="choice-grid cols-2" data-single>
+        <button class="choice is-selected" type="button" aria-pressed="true">{{icon:hammer}}I make or sell</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:market}}I want to buy</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:skills}}I want to learn</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:briefcase}}Institution / partner</button>
+      </div>
+      <div class="field mt-4"><label for="l-name">Your name</label><input class="input" id="l-name" autocomplete="name"></div>
+      <a class="btn btn-lg btn-block" href="dashboard.html">Finish {{icon:arrow}}</a>
+    </div>
+  </div>
+  <div class="alert alert-info mt-6">{{icon:agent}}<p><strong>Can’t do this on your phone?</strong>A market help-desk officer can register you and send you a code to confirm. <a href="assisted.html">See the assisted registration flow</a>.</p></div>
+</div></section>

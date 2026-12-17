@@ -1,0 +1,8 @@
+# Private research material and owner evidence: never publish
+assets/owner-supplied/
+# Large or generated files
+design/screenshots/
+website-screens/
+*.zip
+node_modules/
+.DS_Store

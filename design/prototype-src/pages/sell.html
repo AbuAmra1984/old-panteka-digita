@@ -1,0 +1,43 @@
+<!--{"title":"Add a listing","active":"","bottom":"dashboard"}-->
+<section class="section-tight"><div class="wrap">
+  <nav class="breadcrumb light" aria-label="Breadcrumb"><ol><li><a href="dashboard.html">My account</a></li><li aria-current="page">Add a listing</li></ol></nav>
+  <div class="row between mb-5"><div><span class="kicker">Photo-first listing</span><h1 style="font-size:var(--t-3xl)">Sell something in 4 taps</h1><p class="meta mb-0">Take a photo → choose trade → set price → done. Prototype shows all steps; the real flow shows one per screen.</p></div><button class="audio-hint" type="button" data-listen>{{icon:speaker:icon-sm}} Listen: how to add a listing</button></div>
+  <div class="grid g-4">
+    <div class="flow-card">
+      <ol class="stepper"><li class="current">Photo</li><li>Trade</li><li>Price</li><li>Done</li></ol>
+      <p class="big-q">Take a photo</p>
+      <div class="photo-drop" role="button" tabindex="0" aria-label="Take or choose a photo"><span class="cam">{{icon:camera}}</span><b>Tap to take photo</b><span class="hint">Or choose from gallery. Up to 5 photos.</span></div>
+      <p class="hint mt-4 mb-0">Tip: daylight, plain background, whole item in frame. Photos are compressed on the phone before upload.</p>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper"><li class="done">Photo</li><li class="current">Trade</li><li>Price</li><li>Done</li></ol>
+      <p class="big-q">What is it?</p>
+      <div class="choice-grid cols-2" data-single>
+        <button class="choice is-selected" type="button" aria-pressed="true">{{icon:coop}}Poultry</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:pot}}Pots</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:tray}}Bakery tins</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:weld}}Welding</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:anvil}}Tools</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:car}}Parts</button>
+      </div>
+      <div class="field mt-4"><label for="s-name">Name <span class="meta">(optional — we suggest one)</span></label><input class="input" id="s-name" value="Poultry feeder"><button class="audio-hint mt-4" type="button" data-listen>{{icon:speaker:icon-sm}} Or say it (voice note)</button></div>
+    </div>
+    <div class="flow-card">
+      <ol class="stepper"><li class="done">Photo</li><li class="done">Trade</li><li class="current">Price</li><li>Done</li></ol>
+      <p class="big-q">Price</p>
+      <div class="choice-grid cols-2" data-single>
+        <button class="choice is-selected" type="button" aria-pressed="true">{{icon:tag}}Set a price</button>
+        <button class="choice" type="button" aria-pressed="false">{{icon:phone}}Call for price</button>
+      </div>
+      <div class="field mt-4"><label for="s-price">Price in Naira</label><div class="input-group"><span class="prefix">₦</span><input class="input input-xl" id="s-price" inputmode="numeric" value="8,500"></div></div>
+      <div class="chip-row"><button class="chip is-on" type="button" data-chip>Per unit</button><button class="chip" type="button" data-chip>Per set</button><button class="chip" type="button" data-chip>Made to order</button></div>
+    </div>
+    <div class="flow-card center">
+      <ol class="stepper"><li class="done">Photo</li><li class="done">Trade</li><li class="done">Price</li><li class="current">Done</li></ol>
+      <div style="width:96px;height:96px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;margin:16px auto">{{icon:check:icon-lg}}</div>
+      <p class="big-q">It’s live!</p>
+      <p class="meta" style="margin-inline:auto">Customers can now see your feeder and call or WhatsApp you.</p>
+      <div class="stack"><a class="btn btn-lg btn-block btn-chat" href="sell.html">{{icon:share}} Share on WhatsApp</a><a class="btn btn-block btn-ghost" href="sell.html">{{icon:plus}} Add another</a><a class="btn btn-block btn-link" href="dashboard.html">Back to my account</a></div>
+    </div>
+  </div>
+</div></section>

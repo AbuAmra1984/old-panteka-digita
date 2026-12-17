@@ -1,0 +1,132 @@
+<!--{"title":"Styleguide","active":""}-->
+<section class="page-head"><div class="wrap"><span class="kicker">Design system · Gate 4</span><h1>Forge &amp; Ledger</h1><p class="lede">Tokens, type, colour and components for Old Panteka Digital. Source of truth: <code>assets/styles.css</code> (:root) and <code>docs/UI_UX_DESIGN_GUIDE.md</code>.</p></div></section>
+<section class="section"><div class="wrap">
+<div class="sg-block"><span class="kicker">01 · Brand</span><h2>Wordmark &amp; mark</h2>
+  <div class="grid g-3">
+    <div class="flow-card center" style="display:grid;place-items:center;min-height:200px">{{brand}}</div>
+    <div class="flow-card center on-dark" style="display:grid;place-items:center;min-height:200px;background:var(--ink)"><span class="brand" style="color:#fff">{{mark:brand-mark}}<span class="brand-word"><b>Old Panteka</b><i style="color:var(--ember)">DIGITAL</i></span></span></div>
+    <div class="flow-card" style="display:grid;place-items:center;min-height:200px;background:var(--ink)"><div class="stamp">Made in<b>Old Panteka</b>Verified maker</div></div>
+  </div>
+  <p class="meta mt-4">The mark: a struck metal plate; the counter reads as both “O” and “p”; the ember drop is molten metal / the welding arc. Concept only — final logo to be refined by a designer and checked against the OPMDA emblem (endorsement mark, below).</p>
+  <div class="endorse mt-4"><img src="{{OPMDA}}" alt="OPMDA emblem" width="64" height="64" style="border:1px solid var(--sand)"><p><b style="color:var(--ink)">Endorsement slot</b><span class="meta">“In partnership with the Old Panteka Market Development Association” — permission &amp; vector file required.</span></p></div>
+</div>
+<div class="sg-block"><span class="kicker">02 · Colour</span><h2>Palette</h2><div class="swatches">
+<div class="swatch"><div class="chipc" style="background:#0F1A2B;color:#fff">#0F1A2B</div><div class="sw-meta"><b>Gear Navy</b> <code>--ink</code><br>Text, dark surfaces · 15.5:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#1C2A40;color:#fff">#1C2A40</div><div class="sw-meta"><b>Steel</b> <code>--steel</code><br>Dark raised surface</div></div>
+<div class="swatch"><div class="chipc" style="background:#4F5562;color:#fff">#4F5562</div><div class="sw-meta"><b>Slate</b> <code>--slate</code><br>Muted text · 6.6:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#7A808C;color:#fff">#7A808C</div><div class="sw-meta"><b>Rule</b> <code>--rule</code><br>Input borders · 3.97:1 on white</div></div>
+<div class="swatch"><div class="chipc" style="background:#E8E0D2;color:#0F1A2B">#E8E0D2</div><div class="sw-meta"><b>Sand</b> <code>--sand</code><br>Hairlines, alt surface</div></div>
+<div class="swatch"><div class="chipc" style="background:#F5F1EA;color:#0F1A2B">#F5F1EA</div><div class="sw-meta"><b>Ash</b> <code>--ash</code><br>Page background</div></div>
+<div class="swatch"><div class="chipc" style="background:#C2410C;color:#fff">#C2410C</div><div class="sw-meta"><b>Molten</b> <code>--molten</code><br>Primary action · white 5.18:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#9A3209;color:#fff">#9A3209</div><div class="sw-meta"><b>Molten deep</b> <code>--molten-deep</code><br>Hover / pressed</div></div>
+<div class="swatch"><div class="chipc" style="background:#FF7A2E;color:#0F1A2B">#FF7A2E</div><div class="sw-meta"><b>Ember</b> <code>--ember</code><br>Accent on navy only · 6.7:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#D9A441;color:#0F1A2B">#D9A441</div><div class="sw-meta"><b>Brass</b> <code>--brass</code><br>Heritage accent on navy · 7.8:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#13703F;color:#fff">#13703F</div><div class="sw-meta"><b>Arewa green</b> <code>--green</code><br>Verified, success, WhatsApp · 6.15:1</div></div>
+<div class="swatch"><div class="chipc" style="background:#0B4FB8;color:#fff">#0B4FB8</div><div class="sw-meta"><b>Arc blue</b> <code>--arc</code><br>Links, info · 6.6:1 on Ash</div></div>
+<div class="swatch"><div class="chipc" style="background:#B42318;color:#fff">#B42318</div><div class="sw-meta"><b>Danger</b> <code>--danger</code><br>Errors · 6.6:1 on white</div></div>
+<div class="swatch"><div class="chipc" style="background:#8A5A00;color:#fff">#8A5A00</div><div class="sw-meta"><b>Caution</b> <code>--caution</code><br>Pending, warnings · 5.9:1</div></div>
+</div><div class="pattern-band mt-5"></div><p class="meta">Heritage band — original lattice inspired by the Arewa knot of OPMDA signage. Used as a divider only.</p></div>
+<div class="sg-block"><span class="kicker">03 · Type</span><h2>Type scale</h2>
+  <div class="type-row"><span class="meta mono">Display 4xl · 38–76</span><span style="font:800 var(--t-4xl)/1 var(--font-display);text-transform:uppercase">Made in Old Panteka</span></div>
+  <div class="type-row"><span class="meta mono">H2 3xl · 32–52</span><span style="font:800 var(--t-3xl)/1.05 var(--font-display)">Six trades. One market.</span></div>
+  <div class="type-row"><span class="meta mono">H3 2xl · 26–36</span><span style="font:800 var(--t-2xl)/1.1 var(--font-display)">Find the right hands</span></div>
+  <div class="type-row"><span class="meta mono">H4 xl · 22–26</span><span style="font:800 var(--t-xl) var(--font-display)">Apprentice welder</span></div>
+  <div class="type-row"><span class="meta mono">Lede lg · 20</span><span class="lede mb-0">Buy direct from the workshop.</span></div>
+  <div class="type-row"><span class="meta mono">Body md · 17 (16 mobile)</span><span>Body text for reading. Hausa sample: <span lang="ha">Ƙungiyar masu sana’a ta ɗauki ɓangare — ƴan kasuwa.</span></span></div>
+  <div class="type-row"><span class="meta mono">Small sm · 15</span><span class="meta">Meta, hints and captions.</span></div>
+  <div class="type-row"><span class="meta mono">Label · mono 12</span><span class="kicker mb-0">Kicker label</span></div>
+  <div class="type-row"><span class="meta mono">Editorial serif</span><span class="serif" style="font-size:1.25rem">Long-form history and articles.</span></div>
+</div>
+<div class="sg-block"><span class="kicker">04 · Buttons</span><h2>Buttons</h2>
+  <div class="btn-row"><a class="btn" href="#">Primary</a><a class="btn btn-dark" href="#">Dark</a><a class="btn btn-ghost" href="#">Ghost</a><a class="btn btn-call" href="#">{{icon:phone}} Call</a><a class="btn btn-chat" href="#">{{icon:chat}} WhatsApp</a><a class="btn btn-link" href="#">Text link</a><button class="btn" disabled>Disabled</button></div>
+  <div class="btn-row mt-4"><a class="btn btn-sm" href="#">Small 44</a><a class="btn" href="#">Default 48</a><a class="btn btn-lg" href="#">Large 60 (artisan flows)</a></div>
+</div>
+<div class="sg-block"><span class="kicker">05 · Badges &amp; chips</span><h2>Badges</h2>
+  <div class="row"><span class="badge badge-verified">{{icon:verified}} Verified</span><span class="badge badge-pending">{{icon:clock}} Pending</span><span class="badge badge-new">New</span><span class="badge badge-info">Info</span><span class="badge badge-neutral">Neutral</span><span class="badge badge-danger">Rejected</span><span class="badge badge-assisted">{{icon:agent}} Desk-registered</span><span class="badge badge-sample">Sample</span></div>
+  <div class="row mt-4"><span class="claim claim-doc">Documented</span><span class="claim claim-rep">Reported</span><span class="claim claim-unv">Unverified</span><span class="pending-figure light">verified figure pending</span></div>
+  <div class="chip-row mt-4"><button class="chip is-on" data-chip>Selected chip</button><button class="chip" data-chip>Chip</button></div>
+</div>
+<div class="sg-block"><span class="kicker">06 · Forms</span><h2>Inputs</h2><div class="grid g-3">
+  <div class="field"><label for="sg1">Text input</label><input class="input" id="sg1" placeholder="Placeholder"><span class="hint">Hint text</span></div>
+  <div class="field"><label for="sg2">Phone</label><div class="input-group"><span class="prefix">+234</span><input class="input" id="sg2"></div></div>
+  <div class="field has-error"><label for="sg3">Error</label><input class="input" id="sg3"><p class="error-text">{{icon:info:icon-sm}} Explain how to fix it.</p></div>
+</div>
+<div class="choice-grid" data-single style="max-width:640px"><button class="choice is-selected" type="button">{{icon:weld}}Choice tile</button><button class="choice" type="button">{{icon:pot}}Tap, don’t type</button><button class="choice" type="button">{{icon:coop}}Pictogram + label</button></div>
+</div>
+<div class="sg-block"><span class="kicker">07 · Feedback</span><h2>Alerts, disclaimer, empty state</h2><div class="stack">
+  <div class="alert alert-info">{{icon:info}}<p><strong>Info</strong>Neutral information.</p></div>
+  <div class="alert alert-success">{{icon:check}}<p><strong>Success</strong>Your listing is live.</p></div>
+  <div class="alert alert-warn">{{icon:info}}<p><strong>Warning</strong>Verification pending.</p></div>
+  <div class="alert alert-danger">{{icon:close}}<p><strong>Error</strong>Code expired — request a new one.</p></div>
+  <div class="disclaimer">{{icon:certificate}}<p><strong>Certification disclaimer pattern</strong>Certificates are issued by the named certifying body only. Old Panteka Digital does not award qualifications.</p></div>
+  <div class="empty">{{icon:inbox}}<h3>No enquiries yet</h3><p class="meta">Share your shop QR to get your first customer.</p><a class="btn btn-sm" href="#">Print QR poster</a></div>
+  <button class="btn btn-ghost" type="button" data-modal="#sg-modal" style="width:max-content">Open modal example</button>
+</div></div>
+<div class="sg-block"><span class="kicker">08 · Cards</span><h2>Cards</h2><div class="grid g-4">
+  <article class="card"><div class="badges"><span class="badge badge-verified">{{icon:verified}} Verified</span></div>{{ph:ratio-4x3|product|coop}}<div class="card-body"><span class="trade-line">Product card</span><h3><a href="product.html">Poultry feeder</a></h3></div><div class="card-foot"><span class="price">₦8,500</span><span class="btn btn-sm btn-chat">Ask</span></div></article>
+  <article class="card artisan-card"><div class="card-body"><span class="avatar">SA</span><div><span class="trade-line">Artisan card</span><h3><a href="profile.html">Sample Works</a></h3><span class="badge badge-verified">{{icon:verified}} Verified</span></div></div></article>
+  <article class="card event-card"><div class="date-block"><b>14</b><span>[MTH]</span></div><div class="card-body"><span class="trade-line">Event card</span><h3><a href="event.html">Open day</a></h3></div></article>
+  <div class="stat-tile"><span class="lbl">Stat tile</span><div class="val">142</div><span class="delta">▲ 12%</span></div>
+</div></div>
+<div class="sg-block"><span class="kicker">09 · Imagery</span><h2>Placeholders &amp; photo rules</h2><div class="grid g-3">{{ph:ratio-4x3|dark placeholder, used on dark/hero|camera}}{{ph:ph-light ratio-4x3|light placeholder|camera}}<div><p class="meta">Every placeholder states what must be commissioned. Never present a placeholder, stock image or another market’s photo as Old Panteka.</p></div></div></div>
+<div class="sg-block"><span class="kicker">10 · Icons &amp; pictograms</span><h2>Icon set (24px, 1.75 stroke)</h2><div class="icon-grid">
+<div>{{icon:home}}home</div>
+<div>{{icon:market}}market</div>
+<div>{{icon:people}}people</div>
+<div>{{icon:skills}}skills</div>
+<div>{{icon:news}}news</div>
+<div>{{icon:history}}history</div>
+<div>{{icon:shield}}shield</div>
+<div>{{icon:info}}info</div>
+<div>{{icon:search}}search</div>
+<div>{{icon:user}}user</div>
+<div>{{icon:menu}}menu</div>
+<div>{{icon:close}}close</div>
+<div>{{icon:phone}}phone</div>
+<div>{{icon:chat}}chat</div>
+<div>{{icon:camera}}camera</div>
+<div>{{icon:tag}}tag</div>
+<div>{{icon:check}}check</div>
+<div>{{icon:verified}}verified</div>
+<div>{{icon:pin}}pin</div>
+<div>{{icon:speaker}}speaker</div>
+<div>{{icon:globe}}globe</div>
+<div>{{icon:arrow}}arrow</div>
+<div>{{icon:back}}back</div>
+<div>{{icon:chevron}}chevron</div>
+<div>{{icon:filter}}filter</div>
+<div>{{icon:plus}}plus</div>
+<div>{{icon:edit}}edit</div>
+<div>{{icon:eye}}eye</div>
+<div>{{icon:bell}}bell</div>
+<div>{{icon:help}}help</div>
+<div>{{icon:qr}}qr</div>
+<div>{{icon:share}}share</div>
+<div>{{icon:calendar}}calendar</div>
+<div>{{icon:certificate}}certificate</div>
+<div>{{icon:upload}}upload</div>
+<div>{{icon:inbox}}inbox</div>
+<div>{{icon:logout}}logout</div>
+<div>{{icon:chart}}chart</div>
+<div>{{icon:settings}}settings</div>
+<div>{{icon:briefcase}}briefcase</div>
+<div>{{icon:doc}}doc</div>
+<div>{{icon:clock}}clock</div>
+<div>{{icon:star}}star</div>
+<div>{{icon:flag}}flag</div>
+<div>{{icon:lock}}lock</div>
+<div>{{icon:heart}}heart</div>
+<div>{{icon:grid}}grid</div>
+<div>{{icon:agent}}agent</div>
+<div>{{icon:weld}}weld</div>
+<div>{{icon:pot}}pot</div>
+<div>{{icon:anvil}}anvil</div>
+<div>{{icon:hammer}}hammer</div>
+<div>{{icon:gear}}gear</div>
+<div>{{icon:recycle}}recycle</div>
+<div>{{icon:car}}car</div>
+<div>{{icon:coop}}coop</div>
+<div>{{icon:tray}}tray</div>
+</div></div>
+</div></section>
+<div class="modal" id="sg-modal" role="dialog" aria-modal="true" aria-labelledby="sgm"><div class="modal-scrim" data-close-modal></div><div class="modal-box"><div class="modal-head"><h2 id="sgm">Modal title</h2><button class="icon-btn" type="button" aria-label="Close" data-close-modal>{{icon:close}}</button></div><div class="modal-body"><p>One decision per modal. Esc and scrim close it. Focus moves into the dialog.</p><button class="btn" type="button" data-close-modal>OK</button></div></div></div>

@@ -1,0 +1,15 @@
+<!--{"title":"Search","active":"search","bottom":"search"}-->
+<section class="page-head"><div class="wrap">
+  <span class="kicker">Search</span><h1 style="font-size:var(--t-3xl)">Search everything</h1>
+  <form class="hero-search" role="search" action="search.html"><label class="sr-only" for="sq">Search</label><input class="input" id="sq" type="search" value="feeder"><button class="btn" type="submit">{{icon:search}} Search</button></form>
+  <div class="hero-quick"><a href="search.html">{{icon:speaker:icon-sm}} Search by voice</a><a href="search.html">{{icon:camera:icon-sm}} Search by photo (phase 2)</a></div>
+</div></section>
+<section class="section-tight"><div class="wrap">
+  <div class="tabs" role="tablist" aria-label="Result types"><button role="tab" aria-selected="true" aria-controls="r-all" id="ra">All (6)</button><button role="tab" aria-selected="false" aria-controls="r-p" id="rp">Products (4)</button><button role="tab" aria-selected="false" aria-controls="r-b" id="rb">Businesses (2)</button></div>
+  <div id="r-all" role="tabpanel" aria-labelledby="ra" class="tab-panel stack mt-5">
+    <article class="card artisan-card"><div class="card-body"><span class="avatar">SP</span><div><span class="trade-line">Business</span><h3><a href="profile.html">Sample Poultry Equipment Works</a></h3><p class="meta mb-0">Makes <mark>feeders</mark>, cages, incubators · 1st Line</p></div></div></article>
+    <article class="card artisan-card"><div class="card-body"><span class="avatar" style="background-color:var(--molten-tint);color:var(--molten)">{{icon:coop}}</span><div><span class="trade-line">Product · Sample</span><h3><a href="product.html">Galvanised poultry <mark>feeder</mark>, 10 kg</a></h3><p class="meta mb-0">₦8,500 · Sample Poultry Equipment Works</p></div></div></article>
+  </div>
+  <div id="r-p" role="tabpanel" aria-labelledby="rp" class="tab-panel mt-5" hidden><div class="empty">{{icon:search}}<p class="meta">Product-only results (prototype).</p></div></div>
+  <div id="r-b" role="tabpanel" aria-labelledby="rb" class="tab-panel mt-5" hidden><div class="empty">{{icon:people}}<p class="meta">Business-only results (prototype).</p></div></div>
+</div></section>
