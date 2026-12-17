@@ -20,7 +20,7 @@ const brand = `<a class="brand" href="index.html" aria-label="Old Panteka — ho
 
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>${icon('pin', 'icon-sm')} Old Panteka Market · Tudun Wada, Kaduna South, Kaduna State</span><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>${icon('pin', 'icon-sm')} Old Panteka Industry · Tudun Wada, Kaduna South, Kaduna State</span><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></div></div>
 <header class="site-header"><div class="wrap">${brand}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}</button>
 <nav class="main-nav" id="nav" aria-label="Main"><ul>${NAV.map(([k, t]) => `<li><a href="${k}.html"${k === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
@@ -30,7 +30,7 @@ const footer = `<div class="pattern" aria-hidden="true"></div>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><small>${DATA.CONFIG.cac}</small><br><em class="f-motto">Motto: ${DATA.CONFIG.motto}</em></p></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
-<div><h4>Market</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
+<div><h4>Industry</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
 </div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
 <script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
 <script src="assets/site.js?v=${V_JS}" defer></script>`;

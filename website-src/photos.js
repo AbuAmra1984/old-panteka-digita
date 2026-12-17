@@ -1,4 +1,4 @@
-// Generated: authentic photographs of Old Panteka Market from Wikimedia Commons (credited).
+// Generated: authentic photographs of Old Panteka Industry from Wikimedia Commons (credited).
 module.exports = {
  "weld": {
   "file": "weld.jpg",
@@ -142,7 +142,7 @@ module.exports = {
  },
  "workers1": {
   "file": "workers1.jpg",
-  "alt": "Artisans of Old Panteka Market",
+  "alt": "Artisans of Old Panteka Industry",
   "title": "Old Pantaker (Kaduna) workers 1a",
   "page": "https://commons.wikimedia.org/wiki/File:Old_Pantaker_(Kaduna)_workers_1a.jpg",
   "artist": "Kambai Akau",
@@ -152,7 +152,7 @@ module.exports = {
  },
  "workers2": {
   "file": "workers2.jpg",
-  "alt": "Artisans of Old Panteka Market",
+  "alt": "Artisans of Old Panteka Industry",
   "title": "Old Pantaker (Kaduna) workers 2a",
   "page": "https://commons.wikimedia.org/wiki/File:Old_Pantaker_(Kaduna)_workers_2a.jpg",
   "artist": "Kambai Akau",
@@ -242,7 +242,7 @@ module.exports = {
  },
  "leaderpic": {
   "file": "leaderpic.jpg",
-  "alt": "In Old Panteka Market",
+  "alt": "In Old Panteka Industry",
   "title": "A leader in the Old pantaker market, Kaduna",
   "page": "https://commons.wikimedia.org/wiki/File:A_leader_in_the_Old_pantaker_market,_Kaduna.jpg",
   "artist": "Kambai Akau",
