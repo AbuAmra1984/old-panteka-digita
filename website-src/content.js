@@ -122,10 +122,10 @@ const trades = [
 // Photo helper: every photo is an authentic photograph of Old Panteka Market (Wikimedia Commons, credited).
 const credit = k => { const p = PHOTOS[k]; return `Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.artist}</a>, ${p.lic}`; };
 const fig = (k, cls = '', opts = {}) => { const p = PHOTOS[k];
-  return `<figure class="ph ${cls}"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${opts.eager ? '' : ' loading="lazy"'} width="${p.w}" height="${p.h}"><figcaption>${opts.nocap ? '' : `<b>${p.alt}</b>`}${credit(k)}</figcaption></figure>`; };
+  return `<figure class="ph ${cls}"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${opts.eager ? '' : ' loading="lazy"'} width="${p.w}" height="${p.h}">${opts.nocap ? '' : `<figcaption><b>${p.alt}</b></figcaption>`}</figure>`; };
 
-const ownerFig = t => `<figure class="ph"><img src="assets/img/artisans/${OWNER_TRADE_PHOTOS[t[1]]}" alt="${t[1]} at Old Panteka Market" loading="lazy"><figcaption><b>${t[1]}, Old Panteka</b>Photo: Old Panteka Industrial and Artisan Association, Kaduna</figcaption></figure>`;
-const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t[1]] ? ownerFig(t) : fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p><span class="src">Source ${t[3]}</span></div></div></article>`;
+const ownerFig = t => `<figure class="ph"><img src="assets/img/artisans/${OWNER_TRADE_PHOTOS[t[1]]}" alt="${t[1]} at Old Panteka Market" loading="lazy"><figcaption><b>${t[1]}, Old Panteka</b></figcaption></figure>`;
+const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t[1]] ? ownerFig(t) : fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div></article>`;
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
@@ -160,9 +160,9 @@ const news = [
   ['Jan 2024', 'shield', 'Fire in the timber section; no lives lost', 'A fire affected shops in the timber section of the market. The fire service reported no deaths or injuries, and traders set about rebuilding.', '[[R33]]'],
   ['Dec 2017', 'shield', 'The market rebuilds after a major fire', 'A major fire destroyed hundreds of shops, according to the market leadership. The market and its artisans recovered and rebuilt.', '[[R28,R29]]'],
 ];
-const newsCard = (icon, n) => `<article class="news-card"><div class="band"><time>${n[0]}</time>${icon(n[1])}</div><div class="body"><h3>${n[2]}</h3><p>${n[3]}</p><span class="src">Source ${n[4]}</span></div></article>`;
+const newsCard = (icon, n) => `<article class="news-card"><div class="band"><time>${n[0]}</time>${icon(n[1])}</div><div class="body"><h3>${n[2]}</h3><p>${n[3]}</p></div></article>`;
 const pills = s => s.tags.map(([c, t]) => `<span class="pill ${c}">${t}</span>`).join('');
-const storyCard = s => `<article class="trade-ph">${fig(s.photo, '', { nocap: true })}<div class="body"><div><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><b style="color:var(--molten)">${s.date}</b>${s.tags.map(([c, t]) => `<span class="tag">${t}</span>`).join('')}</div><h3>${s.title}</h3><p>${s.text}</p>${s.quote ? `<p style="font-family:var(--font-serif);color:var(--ink)">“${s.quote[0]}” <small style="color:var(--slate)">— ${s.quote[1]}</small></p>` : ''}<span class="src">${s.outlet} [[${s.ref}]]</span></div></div></article>`;
+const storyCard = s => `<article class="trade-ph">${fig(s.photo, '', { nocap: true })}<div class="body"><div><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><b style="color:var(--molten)">${s.date}</b>${s.tags.map(([c, t]) => `<span class="tag">${t}</span>`).join('')}</div><h3>${s.title}</h3><p>${s.text}</p>${s.quote ? `<p style="font-family:var(--font-serif);color:var(--ink)">“${s.quote[0]}” <small style="color:var(--slate)">— ${s.quote[1]}</small></p>` : ''}</div></div></article>`;
 
 const bg = k => `<div class="bg" style="background-image:url('assets/img/photos/${PHOTOS[k].file}')" aria-hidden="true"></div>`;
 // Generic accessible carousel (used for news and for the media slideshow)
@@ -177,11 +177,11 @@ const slider = (cls, label, items, slideHtml, dotLabel) => `<div class="carousel
 const newsSlide = s => `<div class="txt"><div class="meta"><span class="date">${s.date}</span>${pills(s)}</div>
 <h3>${s.title}</h3><p>${s.text}</p>
 ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquote>` : ''}
-<span class="src" style="color:var(--on-dark-2)">${s.outlet} [[${s.ref}]] · <a href="news.html" style="color:var(--brass)">All news</a></span></div>`;
+</div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
 const MEDIA = ['melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
-const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b>${credit(k)}</figcaption></figure>`; };
+const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Market', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
 const QUICK = [
@@ -207,7 +207,7 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <div class="hero-ticker"><span>${icon('certificate', 'icon-sm')} NBTE-recognised Training Centre</span><span>${icon('people', 'icon-sm')} ~38,000 artisans &amp; apprentices</span></div></div>
 <div class="vips">
 <figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="Senator Uba Sani, Executive Governor of Kaduna State" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
-<figcaption><small>Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i><span class="cr">${GOVERNOR.credit}</span></figcaption></figure>
+<figcaption><small>Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
 <figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Chairman</span></div>
 <figcaption><small>Chairman, Old Panteka Industrial and Artisan Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Barka da zuwa · Welcome to Old Panteka</i></figcaption></figure>
 </div></div></section>
@@ -241,7 +241,7 @@ pages.push({ file: 'media.html', active: 'media', title: 'Media | Old Panteka Ma
 <section class="section-tight on-dark"><div class="wrap narrow">${mediaSlider()}</div></section>
 <section class="section-tight"><div class="wrap"><div class="kicker">Gallery</div><h2>All photos</h2>
 <div class="thumbs">${[...new Set(MEDIA.concat(Object.keys(PHOTOS_RAW)))].filter(k => k !== 'hasp15').map(k => fig(k)).join('')}</div>
-<p class="src" style="margin-top:20px">Photos: Kambai Akau, CC BY-SA 4.0, via Wikimedia Commons. <a href="history.html#photo-credits">Full credits</a>. Photos from the Association will be added here.</p></div></section>`});
+</div></section>`});
 
 // ---------------- ABOUT ----------------
 pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Digital',
@@ -262,7 +262,7 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 <ul><li><strong>Commerce:</strong> artisans, businesses, products and services.</li>
 <li><strong>Skills:</strong> apprenticeship, industrial attachment and training opportunities.</li>
 <li><strong>Institutions:</strong> the market's history, leadership, news and partnerships.</li></ul>
-<div class="note note-info"><strong>We connect, we don't certify.</strong> Old Panteka Digital does not award qualifications. Qualifications are awarded only by the recognised bodies and institutions named on each training opportunity.</div>
+<p>Qualifications are awarded by NBTE-recognised bodies and institutions; Old Panteka Digital connects artisans and learners to them.</p>
 </div>
 <div><div class="split-photo">${fig('bandsaw3')}</div>
 <div class="grid" style="margin-top:24px">
@@ -281,7 +281,7 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 <div class="phase"><div class="num">PHASE 4</div><h3>Dashboards &amp; help desk</h3><p>Simple phone-based accounts, a market help desk, Hausa language and reports.</p></div>
 </div></div></section>
 
-<section class="section"><div class="wrap"><div class="note"><strong>Please note:</strong> Old Panteka Market (Tudun Wada, Kaduna South) is distinct from New Panteka Market in Kurmin Mashi, Kaduna,[[R41]] and from other markets called "panteka" elsewhere in Nigeria.</div></div></section>`});
+`});
 
 // ---------------- HISTORY ----------------
 pages.push({ file: 'history.html', active: 'history', title: 'History | Old Panteka Market, Kaduna',
@@ -294,7 +294,6 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <h2>How it began</h2>
 <p>The market began with traders in scrap and second-hand goods. A 2017 report in the <em>Nigerian Tribune</em> says it "began when customers started dealing in scraps and second hand goods in an open space" in the state capital, and that it was established in <strong>1969</strong>.[[R2]] The market's chairman told the paper that it "started with few members" about 200 metres from where it stands today.[[R2]]</p>
 <p>A 2019 article gives <strong>1967</strong>. It describes the site as first a place where scrap metal and second-hand spare parts were brought and traded.[[R1]] In 2022, the chairman of the market's development association dated the association's establishment to <strong>1970</strong>.[[R3]]</p>
-<div class="note">These dates may describe different milestones: the first gathering of traders, and the founding of the association. We are confirming them with the Association's records and the market's elders.</div>
 <h2>From scrap to manufacturing</h2>
 <p>Over the decades, trading in used metal grew into making things. Artisans became known for reproducing machine spare parts[[R26,R1]] and building farm machinery such as threshers.[[R51]] Engineering researchers have documented how aluminium cooking pots are sand-cast at "Panteka Tudunwada" using River Kaduna sand and charcoal-fired furnaces.[[R42,R44]] <em>ThisDay</em> has described the market as "a heritage site with a vibrant history linked to the building of the city of Kaduna".[[R9]]</p>
 <h2>Challenges and resilience</h2>
@@ -318,8 +317,8 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 </ol></div></section>
 
 <section class="section section-white" id="sources"><div class="wrap"><div class="prose">
-<div class="kicker">Sources</div><h2>Sources and how we verify</h2>
-<p>Every statement on this website links to a published source. Figures such as numbers of shops, apprentices or people trained are statements by the people quoted, not official statistics. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
+<div class="kicker">Sources</div><h2>Sources &amp; credits</h2>
+<p>The information on this website is drawn from the published sources listed below. Figures such as numbers of shops or apprentices are as stated by the people quoted. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
 <ol class="sources">${D.order.map(id => `<li id="src-${id}">${D.refs[id][0]}${D.refs[id][1] ? ` · <a href="${D.refs[id][1]}" rel="noopener" target="_blank">${D.refs[id][1].replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>` : ''}</li>`).join('')}</ol>
 <div class="prose" id="photo-credits" style="margin-top:48px"><div class="kicker">Photo credits</div><h2>Photographs</h2>
 <p>The workshop photographs on this website were taken in Old Panteka Market by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of Governor Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisan Association, Kaduna.</p></div>
@@ -335,7 +334,7 @@ pages.push({ file: 'activities.html', active: 'activities', title: 'Trades & Act
 
 <section class="section"><div class="wrap"><div class="kicker">The trades</div><h2>What Old Panteka makes</h2>
 <div class="grid g3" style="margin-top:32px">${trades.map(t => tradeCard(icon, t)).join('')}</div>
-<p class="src" style="margin-top:20px">The full list of the market's sections and trades is being compiled with the Association for the upcoming Artisan &amp; Business Directory.</p></div></section>
+</div></section>
 
 <section class="section section-white"><div class="wrap"><div class="kicker">Gallery</div><h2>At work in Old Panteka</h2>
 <div class="mosaic" style="margin-top:28px">${fig('melt', 'w2 h2')}${fig('mold')}${fig('hasp1')}${fig('knife')}${fig('pan2')}${fig('hasp7', 'w2')}${fig('leaderpic')}${fig('carpenter')}${fig('hasp11', 'w2')}${fig('bandsaw3')}${fig('workers2')}</div></div></section>
@@ -380,7 +379,7 @@ pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | 
 <li>NBTE has granted Old Panteka the status of a <strong>full-fledged Training Centre</strong>.[[R9,N4]] NBTE's online portal holds a public Skills Centre record for Panteka.[[N5]]</li>
 <li>NBTE has equipped the <strong>Panteka ICT Training Centre</strong> with computers, a printer and internet access.[[N3]]</li>
 <li>In August 2025 the <strong>Federal Government</strong> announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</li></ul>
-<div class="note note-info"><strong>We connect, we don't certify.</strong> Old Panteka Digital does not award qualifications. Qualifications are awarded only by the recognised bodies and institutions named on each training opportunity.</div>
+<p>Qualifications are awarded by NBTE-recognised bodies and institutions; Old Panteka Digital connects artisans and learners to them.</p>
 </div>
 <div><blockquote class="quote">"The largest informal technology hub in Africa."<cite>Prof. Idris Muhammad Bugaje, Executive Secretary, NBTE [[R9]]</cite></blockquote>
 <div class="split-photo" style="margin-top:28px">${fig('hasp15')}</div></div></div></section>
@@ -404,7 +403,7 @@ pages.push({ file: 'news.html', active: 'news', title: 'News | Old Panteka Marke
 <section class="section"><div class="wrap"><div class="kicker">Government &amp; NBTE support</div><h2>Latest news</h2>
 <div class="grid g3" style="margin-top:28px">${stories.map(storyCard).join('')}</div></div></section>
 <section class="section section-white"><div class="wrap"><div class="kicker">Earlier</div><h2>Milestones</h2><div class="grid g2" style="margin-top:28px">${news.map(n => newsCard(icon, n)).join('')}</div>
-<div class="note note-info" style="margin-top:40px"><strong>Events:</strong> upcoming market events, open days and training sessions will be published here. To share news from the market, please <a href="contact.html">contact us</a>.</div></div></section>`});
+</div></section>`});
 
 // ---------------- LEADERSHIP ----------------
 pages.push({ file: 'leadership.html', active: 'leadership', title: 'Leadership | Old Panteka Market',

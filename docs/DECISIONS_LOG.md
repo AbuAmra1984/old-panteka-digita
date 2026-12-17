@@ -94,3 +94,11 @@ Records every project-owner approval and decision. Nothing listed as "open" may 
 - **New Media page** (media.html, added to the navigation): a photo slideshow and a gallery of all photos.
 - **Moved off the home page:** the digital roadmap phases now sit on the About page. The trades grid, workshop gallery and statistics remain on the Trades, Media and History pages.
 - **Smaller photos on inner pages:** trade cards use 16:10 images in auto-fitting columns, and gallery rows are shorter.
+
+## Website edition 4: professional finish (owner direction), December 2026
+
+- **No zooming images:** the owner reported that the images were "zooming", so all slow-zoom and hover-zoom effects were removed. The slideshows now cross-fade or slide only.
+- **No visible references or notes:** at the owner's request, inline source numbers, "Source" lines, photo credits on images and note boxes were removed from all pages.
+  - All sources and the photo credits required by CC BY-SA 4.0 are listed once under "Sources & credits" on the History page, linked from every footer.
+  - The research claim register (docs/HISTORICAL_RESEARCH.md) is unchanged, so every statement remains traceable.
+- **Wording kept in normal text:** the "we don't award qualifications" point now reads as a plain sentence on the About and Skills pages.

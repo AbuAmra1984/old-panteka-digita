@@ -485,3 +485,16 @@ p{margin:0 0 1em}
 }
 @media (max-width:600px){.qk{align-items:start}.qt b{font-size:.98rem}}
 .thumbs figcaption{opacity:0;transition:opacity .25s}.thumbs .ph:hover figcaption,.thumbs .ph:focus-within figcaption{opacity:1}
+
+/* ===== Edition 4: calm, professional: no zooming images ===== */
+.photo-hero .slides img,.photo-hero .slides img.on{animation:none!important;transform:none!important}
+.carousel .slide .ph img,.carousel .slide.is-active .ph img{transform:none!important;transition:none!important}
+.ph img,.trade-ph:hover .ph img,.mosaic .ph:hover img,.thumbs .ph:hover img{transform:none!important}
+.trade-ph:hover{transform:none;box-shadow:var(--shadow)}
+.vip:hover{transform:none}
+.qk:hover{transform:none}
+.carousel .slide .txt>*{transform:none!important}
+.thumbs figcaption{opacity:1}
+.ph figcaption{padding:22px 12px 8px;font-size:.8rem}
+.ph figcaption b{margin:0;font-weight:600}
+.trade-ph .ph figcaption{display:none}
