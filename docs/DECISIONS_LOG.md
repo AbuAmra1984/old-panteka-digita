@@ -82,3 +82,15 @@ Records every project-owner approval and decision. Nothing listed as "open" may 
 - **Chairman.** The home page does not attribute any quotation to the Chairman.
 - **Skills Centre record.** The NBTE Skills Centre registry record (106114) was supplied by the owner and is linked as N5. The list of approved trades is not shown until it is confirmed.
 - **Press naming discrepancies.** NAN (2025) calls Nasiru Adamu "Panteka National President". ThisDay (2024) and the NBTE Compendium name OPMDA as the State's partner. The site keeps the owner-confirmed naming.
+
+## Website edition 3: compact home page (owner direction), December 2026
+
+- **Owner feedback:** the home page was too long and not engaging, and its photos were too large. The owner asked to see the Governor and the Chairman first, to have link pages instead of long scrolling, and a media slideshow.
+- **New home page**, now about 2,800px tall on desktop (was about 8,800px), in this order:
+  1. Hero with the Governor and Chairman cards.
+  2. Six photo link tiles leading to the inner pages.
+  3. Media slideshow side by side with the news carousel.
+  4. A compact NBTE partnership strip.
+- **New Media page** (media.html, added to the navigation): a photo slideshow and a gallery of all photos.
+- **Moved off the home page:** the digital roadmap phases now sit on the About page. The trades grid, workshop gallery and statistics remain on the Trades, Media and History pages.
+- **Smaller photos on inner pages:** trade cards use 16:10 images in auto-fitting columns, and gallery rows are shorter.

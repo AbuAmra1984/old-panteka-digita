@@ -11,7 +11,7 @@ const icon = (n, c = '') => `<svg class="icon ${c}" aria-hidden="true"><use href
 
 const NAV = [
   ['index', 'Home'], ['about', 'About'], ['history', 'History'], ['activities', 'Trades & Activities'],
-  ['skills', 'Skills & Training'], ['news', 'News'], ['leadership', 'Leadership'], ['contact', 'Contact'],
+  ['skills', 'Skills & Training'], ['news', 'News'], ['media', 'Media'], ['leadership', 'Leadership'], ['contact', 'Contact'],
 ];
 const brand = `<a class="brand" href="index.html" aria-label="Old Panteka Digital — home"><img src="assets/img/logo.jpg" alt="Old Panteka Market logo" width="48" height="48"><span><b>Old Panteka</b><i>DIGITAL</i></span></a>`;
 
