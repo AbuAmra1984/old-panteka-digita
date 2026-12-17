@@ -29,7 +29,8 @@ const footer = `<div class="pattern" aria-hidden="true"></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
 <div><h4>Market</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources</a></li></ul></div>
 </div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisan Association, Kaduna · Old Panteka Digital</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
-<script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>`;
+<script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
+<script src="assets/site.js" defer></script>`;
 
 // [[R9]] → superscript source link; [[R9,R10]] supported
 const expand = s => s

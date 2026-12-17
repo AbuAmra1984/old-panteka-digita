@@ -29,6 +29,16 @@ const LEADERS = [
 ];
 // ---------------------------------------------------------------
 
+const PHOTOS_RAW = require('./photos');
+// Falls back to a known photo (with a build warning) if a photo key is missing.
+const PHOTOS = new Proxy(PHOTOS_RAW, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
+// Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
+const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '50% 30%',
+  credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Umar A Muhammad</a>, CC BY-SA 4.0' };
+
+// NBTE Executive Secretary portrait: set img to a properly licensed photo in website/assets/img/ (and credit), or leave '' for the NBTE panel.
+const NBTE_ES = { img: '', pos: '50% 25%', credit: '' };
+
 const refs = {
   R1: ['Crystal View News (blog), "Panteka market: A hub for fast growing technology", 29 Dec 2019', 'https://crystalviewnews.wordpress.com/2019/12/29/panteka-marketa-hub-for-fast-growing-technology/'],
   R2: ['Nigerian Tribune, "Panteka, market where youths are given \'life insurance\'", 19 Nov 2017', 'https://tribuneonlineng.com/panteka-market-youths-given-life-insurance/'],
@@ -36,22 +46,27 @@ const refs = {
   R9: ['ThisDay, "Remodelling the Panteka Market", 18 May 2024', 'https://www.thisdaylive.com/2024/05/18/remodelling-the-panteka-market/'],
   R10: ['Leadership, "Governor Sani flags off upgrade of Panteka market", May 2024', 'https://leadership.ng/governor-sani-flags-off-upgrade-of-panteka-market'],
   R16: ['Trust Radio, "Kaduna\'s Old Panteka market now vocational training centre – NBTE"', 'https://trustradio.com.ng/en/kadunas-old-panteka-market-now-vocational-training-centre-nbte'],
-  R17: ['News Agency of Nigeria, "FG to recognise \'panteka\', other informal training hubs", 29 Aug 2025', 'https://nannews.ng/2025/08/29/fg-to-recognise-panteka-other-informal-training-hubs/'],
-  R21: ['Daily Trust, "NBTE boss calls for national skills fund to empower informal sectors"', 'https://dailytrust.com/nbte-boss-calls-for-national-skills-fund-to-empower-informal-sectors/'],
+  R17: ['News Agency of Nigeria, "FG to recognise \'panteka\', other informal training hubs", 29 Aug 2025', 'https://nannews.ng/fg-to-recognise-panteka-other-informal-training-hubs/'],
+  R21: ['Daily Trust, "NBTE boss calls for national skills fund to empower informal sectors", 9 Nov 2023', 'https://dailytrust.com/nbte-boss-calls-for-national-skills-fund-to-empower-informal-sectors/'],
   R23: ['Daily Trust, "Why Panteka market should not be demolished — Bugaje"', 'https://dailytrust.com/why-panteka-market-should-not-be-demolished-bugaje/'],
   R26: ['Vanguard, "El-Rufai threatens to demolish 60 year old Panteka market", 23 Apr 2021', 'https://www.vanguardngr.com/2021/04/el-rufai-threatens-to-demolish-60-year-old-panteka-market/'],
   R28: ['Blueprint, "Traders count losses as fire destroys Kaduna market", Dec 2017', 'https://blueprint.ng/?p=147351'],
   R29: ['Channels TV, "Fire Destroys More Than 1000 Shops At Kaduna Market", 1 Dec 2017', 'https://www.channelstv.com/2017/12/01/fire-destroys-more-than-1000-shops-at-kaduna-market/'],
   R33: ['Vanguard (NAN), "Fire guts Panteka market in Kaduna", Jan 2024', 'https://www.vanguardngr.com/2024/01/fire-guts-panteka-market-in-kaduna/'],
-  R38: ['Blueprint, "Kaduna: Panteka artisans back Uba Sani … as governor commissions roads, clinic"', ''],
+  R38: ['Blueprint, "Kaduna: Panteka artisans back Uba Sani\'s re-election as governor commissions roads, clinic", 2 Sep 2026', 'https://blueprint.ng/kaduna-panteka-artisans-back-uba-sanis-re-election-as-governor-commissions-roads-clinic/'],
   R41: ['Kaduna South Local Government, "Markets" (official website)', 'https://kadunasouthlga.kd.gov.ng/markets'],
   R42: ['Guma, T. N. et al., "Statistical Analysis of Defective Artisanal Sand-Cast Aluminium Pots at Panteka Tudunwada in Kaduna Metropolis, Nigeria", ABUAD Journal of Engineering Research and Development', ''],
   R44: ['Guma, T. N., "Characteristic Foundry Properties of Kaduna River Sand", 2012', 'https://researchinventy.com/v1i11.html'],
   R51: ['Trust Radio, "How we construct threshers for farmers – local fabricators"', 'https://trustradio.com.ng/en/how-we-construct-threshers-for-farmers-local-fabricators'],
   R52: ['YNaija, "Old Panteka Market, Makera Kakuri Market, and Kasuwar Barci Market … most prominent markets in Kaduna"', ''],
+  N1: ['ThisDay, "A New Era of Vocational Training and …", 30 Aug 2026', 'https://www.thisdaylive.com/2026/08/30/a-new-era-of-vocational-training-and/'],
+  N2: ['National Board for Technical Education, NBTE 2024/25 Compendium (p. 66)', 'https://web.nbte.gov.ng/sites/default/files/2025-08/NBTE%2024_25%20Compendium%20v.3_compressed.pdf'],
+  N3: ['Education Monitor News, "NBTE Donates ICT Equipment to Panteka Centre to Boost Digital Literacy in Kaduna"', 'https://educationmonitornews.com/nbte-donates-ict-equipment-to-panteka-centre-to-boost-digital-literacy-in-kaduna/'],
+  N4: ['Daily Trust, "Kaduna\'s Old Panteka market now vocational training centre – NBTE"', 'https://dailytrust.com/kadunas-old-panteka-market-now-vocational-training-centre-nbte/'],
+  N5: ['NBTE digital portal, public Skills Centre record 106114 (link supplied by Old Panteka Digital; trade list being confirmed)', 'https://www.digitalnbte.nbte.gov.ng/Public/Institutions/106114'],
   ASSOC: ['Old Panteka Industrial and Artisan Association, Kaduna: information supplied to Old Panteka Digital, December 2026', ''],
 };
-const order = ['R2', 'R1', 'R3', 'R9', 'R10', 'R41', 'R42', 'R44', 'R51', 'R52', 'R16', 'R21', 'R17', 'R23', 'R26', 'R28', 'R29', 'R33', 'R38', 'ASSOC'];
+const order = ['R2', 'R1', 'R3', 'R9', 'R10', 'R41', 'R42', 'R44', 'R51', 'R52', 'R16', 'R21', 'R17', 'R23', 'R26', 'R28', 'R29', 'R33', 'R38', 'N1', 'N2', 'N3', 'N4', 'N5', 'ASSOC'];
 
 const HERO_ART = `<svg viewBox="0 0 400 400" role="img" aria-label="Illustration: molten aluminium poured from a crucible into a pot mould, framed by a gear">
 <defs><linearGradient id="pour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB26B"/><stop offset=".5" stop-color="#FF7A2E"/><stop offset="1" stop-color="#C2410C"/></linearGradient>
@@ -82,53 +97,125 @@ const ART_GEAR = `<svg viewBox="0 0 400 300" role="img" aria-label="Illustration
 <circle cx="290" cy="218" r="30" fill="none" stroke="#55657F" stroke-width="12" stroke-dasharray="8 7"/><circle cx="290" cy="218" r="6" fill="#8A97AC"/></svg>`;
 
 const trades = [
-  ['weld', 'Metal fabrication & welding', 'Gates, frames, structures, machinery and custom-made parts.', '[[R41,R3]]'],
-  ['pot', 'Aluminium casting', 'Sand-cast cooking pots made in small foundry shops with local river sand.', '[[R42,R44]]'],
-  ['recycle', 'Scrap recovery & recycling', 'The trade the market grew from: buying, sorting and reusing metal.', '[[R9,R2]]'],
-  ['gear', 'Spare parts', 'Artisans are known for reproducing machine and equipment parts.', '[[R26,R1]]'],
-  ['tray', 'Agricultural machinery', 'Threshers, farm tools and equipment for Nigerian farmers.', '[[R51]]'],
-  ['car', 'Mechanical & auto engineering', 'Repair, maintenance and engineering services.', '[[R41]]'],
-  ['hammer', 'Carpentry, joinery & timber', 'Furniture, woodwork and timber supply.', '[[R41,R33]]'],
-  ['briefcase', 'Building trades & materials', 'Painting, iron bending, plumbing, roofing and electrical work.', '[[R3,R52]]'],
-  ['coop', 'Poultry equipment', 'Feeders, battery cages, incubators, breeder cages and transfer crates.', '[[ASSOC]]'],
-  ['grid', 'Bread tins & baking pans', 'Sheet-metal tins and pans for Nigeria\'s bakeries (kera gwangwanin bredi).', '[[ASSOC]]'],
-  ['anvil', 'Blacksmithing & tools', 'Hand tools, blades and implements forged in the market.', '[[R1]]'],
+  ['weld', 'Metal fabrication & welding', 'Gates, frames, structures, machinery and custom-made parts.', '[[R41,R3]]', 'weld'],
+  ['pot', 'Aluminium casting', 'Sand-cast cooking pots made in small foundry shops with local river sand.', '[[R42,R44]]', 'cast'],
+  ['recycle', 'Scrap recovery & recycling', 'The trade the market grew from: buying, sorting and reusing metal.', '[[R9,R2]]', 'melt1'],
+  ['gear', 'Spare parts', 'Artisans are known for reproducing machine and equipment parts.', '[[R26,R1]]', 'thread'],
+  ['tray', 'Agricultural machinery', 'Threshers, farm tools and equipment for Nigerian farmers.', '[[R51]]', 'rod'],
+  ['car', 'Mechanical & auto engineering', 'Repair, maintenance and engineering services.', '[[R41]]', 'bandsaw'],
+  ['hammer', 'Carpentry, joinery & timber', 'Furniture, woodwork and timber supply.', '[[R41,R33]]', 'lumber'],
+  ['briefcase', 'Building trades & materials', 'Painting, iron bending, plumbing, roofing and electrical work.', '[[R3,R52]]', 'garage'],
+  ['coop', 'Poultry equipment', 'Feeders, battery cages, incubators, breeder cages and transfer crates.', '[[ASSOC]]', 'safe'],
+  ['grid', 'Bread tins & baking pans', 'Sheet-metal tins and pans for Nigeria\'s bakeries (kera gwangwanin bredi).', '[[ASSOC]]', 'pan'],
+  ['anvil', 'Blacksmithing & tools', 'Hand tools, blades and implements forged in the market.', '[[R1]]', 'hasp'],
 ];
 
-const tradeCard = (icon, t) => `<div class="trade"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p><span class="src">Source ${t[3]}</span></div></div>`;
+// Photo helper: every photo is an authentic photograph of Old Panteka Market (Wikimedia Commons, credited).
+const credit = k => { const p = PHOTOS[k]; return `Photo: <a href="${p.page}" target="_blank" rel="noopener">${p.artist}</a>, ${p.lic}`; };
+const fig = (k, cls = '', opts = {}) => { const p = PHOTOS[k];
+  return `<figure class="ph ${cls}"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${opts.eager ? '' : ' loading="lazy"'} width="${p.w}" height="${p.h}"><figcaption>${opts.nocap ? '' : `<b>${p.alt}</b>`}${credit(k)}</figcaption></figure>`; };
 
+const tradeCard = (icon, t) => `<article class="trade-ph">${fig(t[4])}<div class="body"><div class="icon-wrap">${icon(t[0])}</div><div><h3>${t[1]}</h3><p>${t[2]}</p><span class="src">Source ${t[3]}</span></div></div></article>`;
+
+// News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
+const stories = [
+  { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'knife', outlet: 'Education Monitor News', ref: 'N3',
+    title: 'NBTE equips the Panteka ICT Training Centre',
+    text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
+  { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'workers2', outlet: 'Blueprint', ref: 'R38',
+    title: 'Governor commissions new market roads, ICT centre and clinic',
+    text: 'Governor Uba Sani commissioned the reconstructed Chechnya–Panteka Market Road, the Lemu, Enugu and Malam Madori roads, an ICT centre and a market clinic with an ambulance: works announced when the remodelling was flagged off in 2024.',
+    quote: ['The government invested over N10 billion to enhance the Panteka project.', 'Senator Uba Sani, Executive Governor of Kaduna State'] },
+  { date: '30 Aug 2026', tags: [['nbte', 'NBTE'], ['fg', 'Federal']], photo: 'hasp7', outlet: 'ThisDay', ref: 'N1',
+    title: 'Kaduna\'s skills model, built with NBTE, praised nationally',
+    text: 'ThisDay reports that Kaduna State\'s vocational training programme, developed in partnership with NBTE, was commended by the Vice President as Chairman of the National Council on Skills, and that the remodelled Panteka market is expected to serve more than 38,000 artisans.' },
+  { date: '29 Aug 2025', tags: [['fg', 'Federal Govt'], ['nbte', 'NBTE']], photo: 'workers1', outlet: 'News Agency of Nigeria', ref: 'R17',
+    title: 'Federal Government to recognise Panteka and other informal training hubs',
+    text: 'At a meeting in Abuja, the Federal Government said it would formally recognise Panteka hubs and bring them into the National Skills Qualifications Framework. The Minister of Education announced results-based funding for every student trained at accredited centres.',
+    quote: ['These informal hubs are economic treasures.', 'Prof. Idris Bugaje, Executive Secretary, NBTE'] },
+  { date: '14 May 2024', tags: [['state', 'Kaduna State Govt'], ['nbte', 'NBTE']], photo: 'melt', outlet: 'ThisDay · NBTE', ref: 'R9,N2,R10',
+    title: 'Governor Uba Sani flags off the remodelling of Old Panteka Market',
+    text: 'With the Executive Secretary of NBTE in attendance, the Governor launched the market\'s remodelling: the State to build a clinic, fire station, public toilets, transformers, security posts, places of worship and an ICT centre, while the market community builds the shops.',
+    quote: ['It will be the biggest technology hub in Northern Nigeria.', 'Senator Uba Sani, Executive Governor of Kaduna State'] },
+  { date: 'May 2024', tags: [['nbte', 'NBTE']], photo: 'potcover', outlet: 'ThisDay · Daily Trust', ref: 'R9,N4',
+    title: 'NBTE grants Panteka the status of a full-fledged Training Centre',
+    text: 'The National Board for Technical Education announced that Panteka has been granted the status of a full-fledged Training Centre, building on the market\'s partnership with Kaduna Polytechnic.',
+    quote: ['Panteka is the largest informal technology hub in Africa.', 'Prof. Idris Bugaje, Executive Secretary, NBTE'] },
+  { date: '9 Nov 2023', tags: [['nbte', 'NBTE'], ['', 'Kaduna Polytechnic']], photo: 'thread', outlet: 'Daily Trust', ref: 'R21',
+    title: '23 Panteka artisans earn National Skills Qualification Level 3',
+    text: 'At Kaduna Polytechnic, 23 Panteka artisans graduated with NSQ Level 3 through Recognition of Prior Learning. NBTE\'s Executive Secretary used the occasion to call for a National Skills Development Fund.' },
+];
+// Older milestones shown on the News page only
 const news = [
-  ['29 Aug 2025', 'certificate', 'Federal Government to recognise informal training hubs such as Panteka', 'The Federal Government announced plans to bring informal training hubs, including Panteka, into the Nigerian Skills Qualification Framework.', '[[R17]]'],
-  ['May 2024', 'flag', 'Groundbreaking for the remodelled Old Panteka Market', 'Governor Uba Sani broke ground on the remodelling of the market, a joint project of the Kaduna State Government and the market community. As announced, the State would provide public facilities, including a clinic, a fire station, an ICT centre, toilets and transformers, while the market community builds the shops.', '[[R9,R10]]'],
   ['Jan 2024', 'shield', 'Fire in the timber section; no lives lost', 'A fire affected shops in the timber section of the market. The fire service reported no deaths or injuries, and traders set about rebuilding.', '[[R33]]'],
-  ['2023', 'star', 'Panteka artisans earn National Skills Qualifications', 'Experienced Panteka artisans graduated with National Skills Qualification (NSQ) Level 3 through Recognition of Prior Learning, in a programme with Kaduna Polytechnic.', '[[R16,R21]]'],
-  ['Recent', 'pin', 'Market roads, ICT centre and clinic commissioned', 'Reconstructed market roads, an ICT centre and a market clinic were commissioned as part of the redevelopment, according to press reports.', '[[R38]]'],
   ['Dec 2017', 'shield', 'The market rebuilds after a major fire', 'A major fire destroyed hundreds of shops, according to the market leadership. The market and its artisans recovered and rebuilt.', '[[R28,R29]]'],
 ];
 const newsCard = (icon, n) => `<article class="news-card"><div class="band"><time>${n[0]}</time>${icon(n[1])}</div><div class="body"><h3>${n[2]}</h3><p>${n[3]}</p><span class="src">Source ${n[4]}</span></div></article>`;
+const pills = s => s.tags.map(([c, t]) => `<span class="pill ${c}">${t}</span>`).join('');
+const storyCard = s => `<article class="trade-ph">${fig(s.photo, '', { nocap: true })}<div class="body"><div><div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><b style="color:var(--molten)">${s.date}</b>${s.tags.map(([c, t]) => `<span class="tag">${t}</span>`).join('')}</div><h3>${s.title}</h3><p>${s.text}</p>${s.quote ? `<p style="font-family:var(--font-serif);color:var(--ink)">“${s.quote[0]}” <small style="color:var(--slate)">— ${s.quote[1]}</small></p>` : ''}<span class="src">${s.outlet} [[${s.ref}]]</span></div></div></article>`;
 
+const carousel = (icon) => `<div class="carousel" data-carousel aria-roledescription="carousel" aria-label="News from Old Panteka">
+<div class="viewport"><div class="track">${stories.map((s, i) => `
+<article class="slide${i === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${stories.length}"${i ? ' aria-hidden="true"' : ''}>
+${fig(s.photo, '', { nocap: true, eager: i === 0 })}
+<div class="txt"><div class="meta"><span class="date">${s.date}</span>${pills(s)}</div>
+<h3>${s.title}</h3>
+<p>${s.text}</p>
+${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquote>` : '<span></span>'}
+<span class="src" style="color:var(--on-dark-2)">${s.outlet} [[${s.ref}]]</span></div></article>`).join('')}
+</div></div>
+<div class="progress"><i></i></div>
+<div class="controls"><div class="dots" role="tablist" aria-label="Choose a story">${stories.map((s, i) => `<button type="button" aria-label="Story ${i + 1}: ${s.title.replace(/"/g, '')}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>
+<div class="arrows"><button type="button" class="prev" aria-label="Previous story">‹</button><button type="button" class="pause" aria-label="Pause">❚❚</button><button type="button" class="next" aria-label="Next story">›</button></div></div></div>`;
+
+const bg = k => `<div class="bg" style="background-image:url('assets/img/photos/${PHOTOS[k].file}')" aria-hidden="true"></div>`;
 const pages = [];
 
 // ---------------- HOME ----------------
+const HERO_SLIDES = ['melt', 'weld', 'hasp', 'lumber'];
 pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | Made by hand. Made in Old Panteka.',
   desc: 'The digital home of Old Panteka Market, Kaduna: history, trades, skills and the people who make it work.',
   body: (D, icon) => `
-<section class="hero"><div class="wrap split">
-<div><div class="kicker">Old Panteka Market · Kaduna, Nigeria</div>
+<section class="photo-hero"><div class="slides" aria-hidden="true">${HERO_SLIDES.map((k, i) => `<img src="assets/img/photos/${PHOTOS[k].file}" alt=""${i === 0 ? ' class="on"' : ' loading="lazy"'} width="${PHOTOS[k].w}" height="${PHOTOS[k].h}">`).join('')}</div>
+<div class="wrap"><div class="kicker">Old Panteka Market · Kaduna, Nigeria</div>
 <h1>Made by hand.<br><em>Made in Old Panteka.</em></h1>
 <p class="lead">For more than half a century, the workshops of Old Panteka have turned scrap metal into tools, cookware, machines and spare parts, and trained generations of young Nigerians in a trade.</p>
-<div class="btn-row"><a class="btn" href="history.html">Discover our history ${icon('arrow')}</a><a class="btn btn-ghost" href="activities.html">Trades &amp; activities</a></div></div>
-<div class="hero-art">${HERO_ART}</div></div></section>
+<div class="btn-row"><a class="btn" href="activities.html">See what we make ${icon('arrow')}</a><a class="btn btn-ghost" href="history.html">Our history</a></div>
+<div class="hero-ticker"><span>${icon('flag', 'icon-sm')} Supported by the Kaduna State Government</span><span>${icon('certificate', 'icon-sm')} NBTE-recognised Training Centre</span><span>${icon('people', 'icon-sm')} ~38,000 artisans &amp; apprentices</span></div></div>
+<div class="credit">Photos: <a href="history.html#photo-credits">Kambai Akau, CC BY-SA 4.0</a></div></section>
 
-<div class="endorse-band"><div class="wrap"><img src="assets/img/logo.jpg" alt="Old Panteka Market logo" width="60" height="60"><p><b>Old Panteka Industrial and Artisan Association, Kaduna</b>Connecting skills, innovation, enterprise and opportunity</p>
-<div class="chips"><span class="chip">${icon('weld', 'icon-sm')} Manufacturing</span><span class="chip">${icon('skills', 'icon-sm')} Skills</span><span class="chip">${icon('briefcase', 'icon-sm')} Enterprise</span></div></div></div>
+<div class="marquee" aria-hidden="true"><div class="run">${[0, 1].map(() => trades.map(t => `<span>${icon(t[0], 'icon-sm')} ${t[1].replace('&', '&amp;')}</span>`).join('')).join('')}</div></div>
+
+<section class="section section-white"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Leadership &amp; support</div><h2>Leadership and partners</h2></div><a class="btn btn-ghost" href="leadership.html">Meet the leadership ${icon('arrow')}</a></div>
+<div class="patrons">
+<article class="patron"><div class="pic">${GOVERNOR.img ? `<img src="assets/img/${GOVERNOR.img}" alt="Senator Uba Sani, Executive Governor of Kaduna State" style="object-position:${GOVERNOR.pos}">` : ''}<span class="badge green">Kaduna State</span>${GOVERNOR.credit ? `<span class="cr">${GOVERNOR.credit}</span>` : ''}</div>
+<div class="txt"><div class="role">Executive Governor of Kaduna State</div><h3>Senator Uba Sani</h3>
+<blockquote>“It will be the biggest technology hub in Northern Nigeria.”</blockquote>
+<p>In May 2024 the Governor flagged off the remodelling of Old Panteka Market with the market community.[[R9,N2]] In September 2026 he commissioned new market roads, an ICT centre and a clinic.[[R38]]</p>
+<a class="more" href="news.html">Read the news ${icon('arrow', 'icon-sm')}</a></div></article>
+<article class="patron"><div class="pic">${NBTE_ES.img ? `<img src="assets/img/${NBTE_ES.img}" alt="Prof. Idris Muhammad Bugaje, Executive Secretary of NBTE" style="object-position:${NBTE_ES.pos}">` : `<div class="mono">${icon('certificate')}<b>NBTE</b><small>National Board for Technical Education</small></div>`}<span class="badge blue">NBTE</span>${NBTE_ES.credit ? `<span class="cr">${NBTE_ES.credit}</span>` : ''}</div>
+<div class="txt"><div class="role">Executive Secretary, National Board for Technical Education</div><h3>Prof. Idris Muhammad Bugaje</h3>
+<blockquote>“Panteka is the largest informal technology hub in Africa.”</blockquote>
+<p>Under his leadership NBTE granted Old Panteka the status of a full-fledged Training Centre,[[R9,N4]] supported NSQ certification of its artisans with Kaduna Polytechnic,[[R21]] championed the recognition of Panteka hubs under the NSQF[[R17]] and equipped the Panteka ICT Training Centre.[[N3]]</p>
+<a class="more" href="skills.html">NBTE &amp; skills ${icon('arrow', 'icon-sm')}</a></div></article>
+<article class="patron"><div class="pic"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Chairman</span></div>
+<div class="txt"><div class="role">Chairman, Old Panteka Industrial and Artisan Association, Kaduna</div><h3>${LEADERS[0].name}</h3>
+<p style="font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;color:var(--green);text-transform:uppercase;font-weight:700">Barka da zuwa · Welcome</p>
+<p>The Association represents the market's artisans, manufacturers and traders, and works with government, NBTE, educational institutions and partners on the market's development.[[ASSOC]] He received NBTE's ICT equipment for the Panteka ICT Training Centre on the Association's behalf.[[N3]]</p>
+<a class="more" href="leadership.html">The Association's executives ${icon('arrow', 'icon-sm')}</a></div></article>
+</div></div></section>
+
+<section class="section on-dark"><div class="wrap">
+<div class="section-head"><div><div class="kicker">News &amp; support</div><h2>Government and NBTE backing for Old Panteka</h2></div><a class="btn btn-ghost" href="news.html">All news ${icon('arrow')}</a></div>
+${carousel(icon)}</div></section>
 
 <section class="section section-white"><div class="wrap split">
 <div><div class="kicker">The market</div><h2>A school without walls. A factory without a roof.</h2>
 <p class="lead">Old Panteka Market in Tudun Wada, Kaduna South, is one of northern Nigeria's best-known centres of practical skill.[[R41]] It began with traders in scrap metal and second-hand parts gathering in an open space in Kaduna. Artisans and apprentices soon clustered around them.[[R2,R9]]</p>
-<p>Today its workshops fabricate, weld, cast, repair and build, and its apprenticeship tradition continues to train young people in a trade. The Kaduna State Government and the market community are now remodelling the market together.[[R9,R10]]</p>
-<a class="btn btn-ghost" href="about.html">About Old Panteka</a></div>
-<div><blockquote class="quote">"The largest informal technology hub in Africa."<cite>Prof. Idris Muhammad Bugaje, Executive Secretary, National Board for Technical Education, describing Old Panteka [[R9]]</cite></blockquote></div>
+<p>Today its workshops fabricate, weld, cast, repair and build, and its apprenticeship tradition continues to train young people in a trade.</p>
+<blockquote class="quote">"The largest informal technology hub in Africa."<cite>Prof. Idris Muhammad Bugaje, Executive Secretary, National Board for Technical Education, describing Old Panteka [[R9]]</cite></blockquote></div>
+<div class="split-photo">${fig('workers1')}</div>
 </div></section>
 
 <section class="section on-dark"><div class="wrap">
@@ -137,23 +224,23 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <div class="stat"><strong>Late 1960s</strong><span>Origins of the market</span><small>Published accounts give 1967 and 1969 [[R1,R2]]</small></div>
 <div class="stat"><strong>38</strong><span>Zones and sections</span><small>As described by the market leadership [[R28,R3]]</small></div>
 <div class="stat"><strong>~38,000</strong><span>Artisans and apprentices</span><small>Figure given by the NBTE Executive Secretary [[R16,R17]]</small></div>
-<div class="stat"><strong>NSQ L3</strong><span>National Skills Qualifications earned</span><small>By Panteka artisans through Recognition of Prior Learning [[R21]]</small></div>
+<div class="stat"><strong>N10bn+</strong><span>State investment in the Panteka project</span><small>As stated by Governor Uba Sani, 2026 [[R38]]</small></div>
 </div></div></section>
 
 <section class="section"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Trades</div><h2>What the market makes</h2></div><a class="btn btn-ghost" href="activities.html">All trades &amp; activities ${icon('arrow')}</a></div>
+<div class="section-head"><div><div class="kicker">Trades</div><h2>What Old Panteka makes</h2></div><a class="btn btn-ghost" href="activities.html">All trades &amp; activities ${icon('arrow')}</a></div>
 <div class="grid g3">${trades.slice(0, 6).map(t => tradeCard(icon, t)).join('')}</div></div></section>
 
-<section class="section section-white"><div class="wrap split">
-<div class="art-panel">${ART_FORGE}</div>
+<section class="section section-white"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Inside the workshops</div><h2>Skill you can see</h2></div></div>
+<div class="mosaic">${fig('potcover', 'w2 h2')}${fig('pan')}${fig('hasp11')}${fig('carpenter')}${fig('knife')}${fig('garage', 'w2')}${fig('mold')}${fig('safe')}</div></div></section>
+
+<section class="section"><div class="wrap split">
+<div class="split-photo">${fig('hasp7')}</div>
 <div><div class="kicker">Skills &amp; training</div><h2>Where generations learn a trade</h2>
 <p class="lead">Young people learn by working alongside master craftsmen. Today the market is also linking this tradition to national qualifications.</p>
-<p>Working with Kaduna Polytechnic, experienced Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning.[[R21]] NBTE has been reported as recognising the market as a vocational training centre.[[R16]]</p>
+<p>Working with Kaduna Polytechnic, experienced Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning,[[R21]] and NBTE has granted the market the status of a Training Centre.[[R9,R16]]</p>
 <a class="btn" href="skills.html">Skills &amp; training ${icon('arrow')}</a></div></div></section>
-
-<section class="section"><div class="wrap">
-<div class="section-head"><div><div class="kicker">News</div><h2>From the market</h2></div><a class="btn btn-ghost" href="news.html">All news ${icon('arrow')}</a></div>
-<div class="grid g3">${news.slice(0, 3).map(n => newsCard(icon, n)).join('')}</div></div></section>
 
 <section class="section on-dark"><div class="wrap">
 <div class="kicker">Old Panteka Digital</div><h2>Building the market's digital future</h2>
@@ -174,7 +261,7 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Digital',
   desc: 'About Old Panteka Market, the Old Panteka Industrial and Artisan Association, Kaduna and the Old Panteka Digital platform.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / About</div><div class="kicker">About</div>
+<section class="page-hero">${bg('workers2')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / About</div><div class="kicker">About</div>
 <h1>A market of makers</h1><p class="lead">Old Panteka is where Kaduna's informal technology, manufacturing and apprenticeship traditions meet.</p></div></section>
 
 <section class="section section-white"><div class="wrap split" style="align-items:start">
@@ -191,7 +278,7 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 <li><strong>Institutions:</strong> the market's history, leadership, news and partnerships.</li></ul>
 <div class="note note-info"><strong>We connect, we don't certify.</strong> Old Panteka Digital does not award qualifications. Qualifications are awarded only by the recognised bodies and institutions named on each training opportunity.</div>
 </div>
-<div><div class="art-panel">${ART_GEAR}</div>
+<div><div class="split-photo">${fig('bandsaw3')}</div>
 <div class="grid" style="margin-top:24px">
 <div class="card"><div class="icon-wrap">${icon('hammer')}</div><h3>Skill</h3><p>Respect for the craft and the knowledge passed from master to apprentice.</p></div>
 <div class="card"><div class="icon-wrap">${icon('verified')}</div><h3>Integrity</h3><p>Accurate, sourced information. Where facts are still being confirmed, we say so.</p></div>
@@ -204,7 +291,7 @@ pages.push({ file: 'about.html', active: 'about', title: 'About | Old Panteka Di
 pages.push({ file: 'history.html', active: 'history', title: 'History | Old Panteka Market, Kaduna',
   desc: 'The history of Old Panteka Market, Kaduna: from a gathering of scrap dealers to a centre of skills and manufacturing.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / History</div><div class="kicker">Our history</div>
+<section class="page-hero">${bg('melt1')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / History</div><div class="kicker">Our history</div>
 <h1>From scrap to skill</h1><p class="lead">For more than half a century, Old Panteka Market has turned scrap into skill. This is its story, told from published sources.</p></div></section>
 
 <section class="section section-white"><div class="wrap"><div class="prose" style="margin:0 auto">
@@ -216,8 +303,9 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <p>Over the decades, trading in used metal grew into making things. Artisans became known for reproducing machine spare parts[[R26,R1]] and building farm machinery such as threshers.[[R51]] Engineering researchers have documented how aluminium cooking pots are sand-cast at "Panteka Tudunwada" using River Kaduna sand and charcoal-fired furnaces.[[R42,R44]] <em>ThisDay</em> has described the market as "a heritage site with a vibrant history linked to the building of the city of Kaduna".[[R9]]</p>
 <h2>Challenges and resilience</h2>
 <p>The market has faced hard times. On 1 December 2017 a major fire destroyed hundreds of shops.[[R28,R29]] In 2021 the market's future came under review as part of the State's urban renewal programme, and voices including the then Rector of Kaduna Polytechnic called for it to be preserved as a heritage site.[[R26,R23]] In January 2024 a second fire affected the timber section, with no loss of life.[[R33]] Each time, the artisans rebuilt.</p>
+<figure class="split-photo" style="margin:28px 0">${fig('cast')}</figure>
 <h2>A new chapter</h2>
-<p>In May 2024 Governor Uba Sani broke ground on the remodelling of the market, a joint project of the Kaduna State Government and the market community.[[R9,R10]] At the same time, the market's informal apprenticeship tradition is being linked to national qualifications. Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning,[[R21]] and in August 2025 the Federal Government announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</p>
+<p>On 14 May 2024 Governor Uba Sani flagged off the remodelling of the market, a joint project of the Kaduna State Government and the market community, and NBTE granted Panteka the status of a full-fledged Training Centre.[[R9,R10,N2]] In September 2026 the Governor commissioned new market roads, an ICT centre and a clinic.[[R38]] At the same time, the market's informal apprenticeship tradition is being linked to national qualifications. Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning,[[R21]] and in August 2025 the Federal Government announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</p>
 </div></div></section>
 
 <section class="section"><div class="wrap"><div class="kicker">Timeline</div><h2>Key moments</h2>
@@ -227,33 +315,40 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <li><time>2012–2020</time><div><h3>Engineers document aluminium pot casting in Panteka's foundry shops</h3><p>Peer-reviewed studies of sand casting with Kaduna river sand. [[R44,R42]]</p></div></li>
 <li><time>2017</time><div><h3>Major fire destroys hundreds of shops</h3><p>Traders rebuild. [[R28,R29]]</p></div></li>
 <li><time>2019–2021</time><div><h3>Calls to preserve the market as a heritage site</h3><p>As the State reviews the market's future. [[R23,R26]]</p></div></li>
-<li><time>2023</time><div><h3>Artisans earn National Skills Qualifications (Level 3)</h3><p>Through Recognition of Prior Learning with Kaduna Polytechnic. [[R16,R21]]</p></div></li>
+<li><time>Nov 2023</time><div><h3>Artisans earn National Skills Qualifications (Level 3)</h3><p>Through Recognition of Prior Learning with Kaduna Polytechnic. [[R16,R21]]</p></div></li>
 <li><time>2024</time><div><h3>Fire in the timber section; groundbreaking for the remodelled market</h3><p>No lives lost in January. In May, the Kaduna State Government and the market community begin the joint remodelling. [[R33,R9,R10]]</p></div></li>
 <li><time>2025</time><div><h3>Federal Government plans to recognise informal training hubs such as Panteka</h3><p>Under the Nigerian Skills Qualification Framework. [[R17]]</p></div></li>
+<li><time>2026</time><div><h3>Market roads, ICT centre and clinic commissioned</h3><p>By Governor Uba Sani. [[R38]]</p></div></li>
 </ol></div></section>
 
 <section class="section section-white" id="sources"><div class="wrap"><div class="prose">
 <div class="kicker">Sources</div><h2>Sources and how we verify</h2>
 <p>Every statement on this website links to a published source. Figures such as numbers of shops, apprentices or people trained are statements by the people quoted, not official statistics. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
 <ol class="sources">${D.order.map(id => `<li id="src-${id}">${D.refs[id][0]}${D.refs[id][1] ? ` · <a href="${D.refs[id][1]}" rel="noopener" target="_blank">${D.refs[id][1].replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>` : ''}</li>`).join('')}</ol>
+<div class="prose" id="photo-credits" style="margin-top:48px"><div class="kicker">Photo credits</div><h2>Photographs</h2>
+<p>The workshop photographs on this website were taken in Old Panteka Market by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of Governor Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisan Association, Kaduna.</p></div>
+<ul class="credits-list">${Object.values(PHOTOS_RAW).filter((p, i, a) => a.findIndex(q => q.page === p.page) === i).map(p => `<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a>: ${p.artist}, ${p.lic}</li>`).join('')}</ul>
 </div></section>`});
 
 // ---------------- ACTIVITIES ----------------
 pages.push({ file: 'activities.html', active: 'activities', title: 'Trades & Activities | Old Panteka Market',
   desc: 'The trades and activities of Old Panteka Market: fabrication, aluminium casting, recycling, spare parts, farm machinery and more.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Trades &amp; Activities</div><div class="kicker">Trades &amp; activities</div>
+<section class="page-hero">${bg('weld')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Trades &amp; Activities</div><div class="kicker">Trades &amp; activities</div>
 <h1>Many trades. One market.</h1><p class="lead">From the foundry to the welding bay, from the timber yard to the spare-parts stall, Old Panteka makes, repairs and supplies.</p></div></section>
 
 <section class="section"><div class="wrap"><div class="kicker">The trades</div><h2>What Old Panteka makes</h2>
 <div class="grid g3" style="margin-top:32px">${trades.map(t => tradeCard(icon, t)).join('')}</div>
 <p class="src" style="margin-top:20px">The full list of the market's sections and trades is being compiled with the Association for the upcoming Artisan &amp; Business Directory.</p></div></section>
 
+<section class="section section-white"><div class="wrap"><div class="kicker">Gallery</div><h2>At work in Old Panteka</h2>
+<div class="mosaic" style="margin-top:28px">${fig('melt', 'w2 h2')}${fig('mold')}${fig('hasp1')}${fig('knife')}${fig('pan2')}${fig('hasp7', 'w2')}${fig('leaderpic')}${fig('carpenter')}${fig('hasp11', 'w2')}${fig('bandsaw3')}${fig('workers2')}</div></div></section>
+
 <section class="section section-white"><div class="wrap split">
 <div><div class="kicker">Spotlight</div><h2>The aluminium pot makers</h2>
 <p class="lead">Old Panteka's foundry shops cast the aluminium cooking pots found in kitchens across northern Nigeria.</p>
 <p>Researchers studying the craft at "Panteka Tudunwada" describe pots sand-cast from recycled aluminium, using River Kaduna sand and charcoal-fired pit furnaces.[[R42,R44]] One study followed ten foundry shops over ten weeks and counted about <strong>35,000 pot castings</strong>.[[R42]] It is a living example of indigenous technology: waste metal turned into useful, affordable products by hand.</p></div>
-<div class="art-panel">${HERO_ART}</div></div></section>
+<div class="split-photo">${fig('potcover')}</div></div></section>
 
 <section class="section on-dark"><div class="wrap"><div class="kicker">Activities</div><h2>The life of the market</h2>
 <div class="grid g3" style="margin-top:32px">
@@ -266,7 +361,7 @@ pages.push({ file: 'activities.html', active: 'activities', title: 'Trades & Act
 </div></div></section>
 
 <section class="section"><div class="wrap split">
-<div class="art-panel">${ART_GEAR}</div>
+<div class="split-photo">${fig('workers2')}</div>
 <div><div class="kicker">Organisation</div><h2>How the market is organised</h2>
 <p>The market's leadership describes <strong>38 zones and sections</strong>, each with its own trades.[[R28,R3]] Workshops are also known by their "lines", such as 1st Line and Tinker Line, and by nearby landmarks such as Enugu Road.[[ASSOC]]</p>
 <p>The coming Artisan &amp; Business Directory will let customers search the market by trade, line and zone.</p>
@@ -276,7 +371,7 @@ pages.push({ file: 'activities.html', active: 'activities', title: 'Trades & Act
 pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | Old Panteka Market',
   desc: 'Apprenticeship, practical training and national skills recognition at Old Panteka Market, Kaduna.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Skills &amp; Training</div><div class="kicker">Skills &amp; training</div>
+<section class="page-hero">${bg('hasp1')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Skills &amp; Training</div><div class="kicker">Skills &amp; training</div>
 <h1>A school without walls</h1><p class="lead">Old Panteka has long been a place where young people learn a trade by working alongside a master.</p></div></section>
 
 <section class="section section-white"><div class="wrap split" style="align-items:start">
@@ -286,12 +381,13 @@ pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | 
 <p>The market is linking its traditional training to national qualifications:</p>
 <ul><li><strong>Kaduna Polytechnic</strong> has partnered with the market on informal apprenticeship training.[[R23]]</li>
 <li>Experienced Panteka artisans have earned <strong>National Skills Qualification (NSQ) Level 3</strong> through <strong>Recognition of Prior Learning</strong>.[[R21,R16]]</li>
-<li>NBTE has been reported as recognising Old Panteka as a <strong>vocational training centre</strong>.[[R16]]</li>
+<li>NBTE has granted Old Panteka the status of a <strong>full-fledged Training Centre</strong>.[[R9,N4]] NBTE's online portal holds a public Skills Centre record for Panteka.[[N5]]</li>
+<li>NBTE has equipped the <strong>Panteka ICT Training Centre</strong> with computers, a printer and internet access.[[N3]]</li>
 <li>In August 2025 the <strong>Federal Government</strong> announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</li></ul>
 <div class="note note-info"><strong>We connect, we don't certify.</strong> Old Panteka Digital does not award qualifications. Qualifications are awarded only by the recognised bodies and institutions named on each training opportunity.</div>
 </div>
 <div><blockquote class="quote">"The largest informal technology hub in Africa."<cite>Prof. Idris Muhammad Bugaje, Executive Secretary, NBTE [[R9]]</cite></blockquote>
-<div class="art-panel">${ART_FORGE}</div></div></div></section>
+<div class="split-photo" style="margin-top:28px">${fig('hasp15')}</div></div></div></section>
 
 <section class="section"><div class="wrap"><div class="kicker">Opportunities</div><h2>Ways to learn at Old Panteka</h2>
 <p class="lead">Online applications open in the next phase of Old Panteka Digital. Until then, please contact the Association.</p>
@@ -307,28 +403,30 @@ pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | 
 pages.push({ file: 'news.html', active: 'news', title: 'News | Old Panteka Market',
   desc: 'News and milestones from Old Panteka Market, Kaduna.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / News</div><div class="kicker">News &amp; milestones</div>
+<section class="page-hero">${bg('workers1')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / News</div><div class="kicker">News &amp; milestones</div>
 <h1>From the market</h1><p class="lead">Milestones in the life of Old Panteka Market, as reported in the press.</p></div></section>
-<section class="section"><div class="wrap"><div class="grid g3">${news.map(n => newsCard(icon, n)).join('')}</div>
+<section class="section"><div class="wrap"><div class="kicker">Government &amp; NBTE support</div><h2>Latest news</h2>
+<div class="grid g3" style="margin-top:28px">${stories.map(storyCard).join('')}</div></div></section>
+<section class="section section-white"><div class="wrap"><div class="kicker">Earlier</div><h2>Milestones</h2><div class="grid g2" style="margin-top:28px">${news.map(n => newsCard(icon, n)).join('')}</div>
 <div class="note note-info" style="margin-top:40px"><strong>Events:</strong> upcoming market events, open days and training sessions will be published here. To share news from the market, please <a href="contact.html">contact us</a>.</div></div></section>`});
 
 // ---------------- LEADERSHIP ----------------
 pages.push({ file: 'leadership.html', active: 'leadership', title: 'Leadership | Old Panteka Market',
   desc: 'The leadership of Old Panteka Market and the Old Panteka Industrial and Artisan Association, Kaduna.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Leadership</div><div class="kicker">Leadership &amp; governance</div>
+<section class="page-hero">${bg('leaderpic')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Leadership</div><div class="kicker">Leadership &amp; governance</div>
 <h1>The people who lead the market</h1><p class="lead">Old Panteka Market is led by the Old Panteka Industrial and Artisan Association, Kaduna, working with zone and line leaders across the market.</p></div></section>
 <section class="section"><div class="wrap"><div class="leaders">${LEADERS.map(l => `<article class="leader${l.featured ? ' featured' : ''}"><div class="photo"><img src="assets/img/${l.img}" alt="Portrait of ${l.name || 'a market leader'}" style="object-position:${l.pos}" loading="lazy"></div><div class="body"><div class="role">${l.role || 'Office to be confirmed'}</div><h3 style="margin-top:8px">${l.name || 'Name to be added'}</h3>${l.bio ? `<p class="mb-0" style="color:var(--slate)">${l.bio}</p>` : ''}</div></article>`).join('')}</div></div></section>
 <section class="section section-white"><div class="wrap split">
 <div><div class="kicker">Governance</div><h2>How the market is organised</h2>
 <p>The Old Panteka Industrial and Artisan Association, Kaduna represents the market's artisans, manufacturers and traders, and works with government, educational institutions and partners on the market's development. The market is organised into zones and lines, each with its own trades.[[R28,ASSOC]]</p></div>
-<div class="art-panel">${ART_GEAR}</div></div></section>`});
+<div class="split-photo">${fig('workers1')}</div></div></section>`});
 
 // ---------------- CONTACT ----------------
 pages.push({ file: 'contact.html', active: 'contact', title: 'Contact | Old Panteka Market',
   desc: 'Contact the Old Panteka Industrial and Artisan Association, Kaduna.',
   body: (D, icon) => `
-<section class="page-hero"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Contact</div><div class="kicker">Contact</div>
+<section class="page-hero">${bg('lumber')}<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> / Contact</div><div class="kicker">Contact</div>
 <h1>Visit or contact us</h1><p class="lead">For partnerships, training, media, customer and investment enquiries, contact the Old Panteka Industrial and Artisan Association, Kaduna.</p></div></section>
 <section class="section section-white"><div class="wrap split" style="align-items:start">
 <div>
@@ -344,4 +442,4 @@ ${CONFIG.email ? `<div class="contact-item"><div class="icon-wrap">${icon('chat'
 <div class="card"><div class="icon-wrap">${icon('news')}</div><h3>Media &amp; history</h3><p>Help us document the market's history with documents, photographs and memories.</p></div>
 </div></div></section>`});
 
-module.exports = { refs, order, pages, CONFIG, LEADERS };
+module.exports = { refs, order, pages, CONFIG, LEADERS, PHOTOS };
