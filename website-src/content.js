@@ -36,8 +36,8 @@ const PHOTOS = new Proxy(PHOTOS_RAW, { get: (o, k) => o[k] || (typeof k === 'str
 const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '50% 30%',
   credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Umar A Muhammad</a>, CC BY-SA 4.0' };
 
-// NBTE Executive Secretary portrait: set img to a properly licensed photo in website/assets/img/ (and credit), or leave '' for the NBTE panel.
-const NBTE_ES = { img: '', pos: '50% 25%', credit: '' };
+// NBTE is shown with its logo. At the Executive Secretary's request, no portrait of him is displayed.
+const NBTE_LOGO = 'nbte-logo.jpg';
 
 const refs = {
   R1: ['Crystal View News (blog), "Panteka market: A hub for fast growing technology", 29 Dec 2019', 'https://crystalviewnews.wordpress.com/2019/12/29/panteka-marketa-hub-for-fast-growing-technology/'],
@@ -194,17 +194,30 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka Digital | 
 <blockquote>“It will be the biggest technology hub in Northern Nigeria.”</blockquote>
 <p>In May 2024 the Governor flagged off the remodelling of Old Panteka Market with the market community.[[R9,N2]] In September 2026 he commissioned new market roads, an ICT centre and a clinic.[[R38]]</p>
 <a class="more" href="news.html">Read the news ${icon('arrow', 'icon-sm')}</a></div></article>
-<article class="patron"><div class="pic">${NBTE_ES.img ? `<img src="assets/img/${NBTE_ES.img}" alt="Prof. Idris Muhammad Bugaje, Executive Secretary of NBTE" style="object-position:${NBTE_ES.pos}">` : `<div class="mono">${icon('certificate')}<b>NBTE</b><small>National Board for Technical Education</small></div>`}<span class="badge blue">NBTE</span>${NBTE_ES.credit ? `<span class="cr">${NBTE_ES.credit}</span>` : ''}</div>
-<div class="txt"><div class="role">Executive Secretary, National Board for Technical Education</div><h3>Prof. Idris Muhammad Bugaje</h3>
-<blockquote>“Panteka is the largest informal technology hub in Africa.”</blockquote>
-<p>Under his leadership NBTE granted Old Panteka the status of a full-fledged Training Centre,[[R9,N4]] supported NSQ certification of its artisans with Kaduna Polytechnic,[[R21]] championed the recognition of Panteka hubs under the NSQF[[R17]] and equipped the Panteka ICT Training Centre.[[N3]]</p>
-<a class="more" href="skills.html">NBTE &amp; skills ${icon('arrow', 'icon-sm')}</a></div></article>
+<article class="patron"><div class="pic logo"><img src="assets/img/${NBTE_LOGO}" alt="Logo of the National Board for Technical Education (NBTE)"><span class="badge blue">Federal partner</span></div>
+<div class="txt"><div class="role">Nigeria's regulator of technical &amp; vocational education</div><h3>National Board for Technical Education (NBTE)</h3>
+<blockquote>“Panteka is the largest informal technology hub in Africa.”<cite style="display:block;font-family:var(--font-body);font-size:.8rem;color:var(--slate);margin-top:4px">Prof. Idris Muhammad Bugaje, Executive Secretary, NBTE [[R9]]</cite></blockquote>
+<p>NBTE has granted Old Panteka the status of a full-fledged Training Centre,[[R9,N4]] certified its artisans through Recognition of Prior Learning,[[R21]] championed the recognition of Panteka hubs under the NSQF[[R17]] and equipped the Panteka ICT Training Centre.[[N3]]</p>
+<a class="more" href="#nbte">A lasting partnership ${icon('arrow', 'icon-sm')}</a></div></article>
 <article class="patron"><div class="pic"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Chairman</span></div>
 <div class="txt"><div class="role">Chairman, Old Panteka Industrial and Artisan Association, Kaduna</div><h3>${LEADERS[0].name}</h3>
 <p style="font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;color:var(--green);text-transform:uppercase;font-weight:700">Barka da zuwa · Welcome</p>
 <p>The Association represents the market's artisans, manufacturers and traders, and works with government, NBTE, educational institutions and partners on the market's development.[[ASSOC]] He received NBTE's ICT equipment for the Panteka ICT Training Centre on the Association's behalf.[[N3]]</p>
 <a class="more" href="leadership.html">The Association's executives ${icon('arrow', 'icon-sm')}</a></div></article>
 </div></div></section>
+
+<section class="section nbte-band" id="nbte"><div class="wrap">
+<div class="nbte-head"><img src="assets/img/${NBTE_LOGO}" alt="NBTE logo" width="140" height="140">
+<div><div class="kicker">NBTE &amp; Old Panteka</div><h2>A lasting partnership for skills</h2>
+<p class="lead">The National Board for Technical Education has stood with Old Panteka at every step: from linking its apprenticeship tradition to national qualifications, to recognising it as a Training Centre and equipping it for the digital age. That support continues as the market grows.</p></div></div>
+<ol class="nbte-steps">
+<li><b>2021</b><span>Memorandum of Understanding between the market and Kaduna Polytechnic to formalise skills training.[[N4]]</span></li>
+<li><b>Nov 2023</b><span>23 Panteka artisans earn National Skills Qualification Level 3 through Recognition of Prior Learning.[[R21]]</span></li>
+<li><b>May 2024</b><span>NBTE grants Old Panteka the status of a full-fledged Training Centre.[[R9,N4]]</span></li>
+<li><b>Aug 2025</b><span>Panteka registered under the NSQF; the Federal Government moves to recognise Panteka hubs nationwide.[[R17]]</span></li>
+<li><b>ICT centre</b><span>NBTE equips the Panteka ICT Training Centre with computers, a printer and internet access.[[N3]]</span></li>
+<li><b>Next</b><span>Master Craft Persons and apprentices: more pathways to assessment and national certification. <a href="skills.html">Skills &amp; training</a></span></li>
+</ol></div></section>
 
 <section class="section on-dark"><div class="wrap">
 <div class="section-head"><div><div class="kicker">News &amp; support</div><h2>Government and NBTE backing for Old Panteka</h2></div><a class="btn btn-ghost" href="news.html">All news ${icon('arrow')}</a></div>
@@ -379,7 +392,7 @@ pages.push({ file: 'skills.html', active: 'skills', title: 'Skills & Training | 
 <p>At Old Panteka, skills pass from master to apprentice in the workshop: carpentry, welding, painting, roofing, plumbing and many other trades.[[R3]] Market leaders have long described the market as a major trainer of young people. In 2017 the association's secretary said about 20,000 young people were in training[[R2]], and the Executive Secretary of the National Board for Technical Education has put the number of artisans and apprentices at about 38,000.[[R16,R17]]</p>
 <h2>From informal skill to national recognition</h2>
 <p>The market is linking its traditional training to national qualifications:</p>
-<ul><li><strong>Kaduna Polytechnic</strong> has partnered with the market on informal apprenticeship training.[[R23]]</li>
+<ul><li><strong>Kaduna Polytechnic</strong> has partnered with the market on informal apprenticeship training, under a Memorandum of Understanding signed in 2021.[[R23,N4]]</li>
 <li>Experienced Panteka artisans have earned <strong>National Skills Qualification (NSQ) Level 3</strong> through <strong>Recognition of Prior Learning</strong>.[[R21,R16]]</li>
 <li>NBTE has granted Old Panteka the status of a <strong>full-fledged Training Centre</strong>.[[R9,N4]] NBTE's online portal holds a public Skills Centre record for Panteka.[[N5]]</li>
 <li>NBTE has equipped the <strong>Panteka ICT Training Centre</strong> with computers, a printer and internet access.[[N3]]</li>

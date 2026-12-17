@@ -71,7 +71,11 @@ Records every project-owner approval and decision. Nothing listed as "open" may 
   - Commons has no photos for agricultural machinery, auto engineering or poultry equipment. Those trade cards use a related Old Panteka metalwork photo, captioned literally. The owner should supply trade-specific photos to replace them.
 - **Governor portrait.** The portrait of Senator Uba Sani is "Mal Uba Sani.jpg" from Wikimedia Commons, by Umar A Muhammad, CC BY-SA 4.0. Recommendation: replace it with an official portrait from Kaduna State Government House, with permission.
 - **NBTE Executive Secretary.** Prof. Idris Muhammad Bugaje is featured on the home page at the owner's request. He was reappointed in April 2026 according to State House reports.
-  - Commons has no licensed photo of him, so the card shows an NBTE panel. To add a photo, set `NBTE_ES.img` in content.js.
+  - **Owner update:** the Executive Secretary prefers that his photograph not be displayed. NBTE is represented by its logo, supplied by the owner, together with an "NBTE & Old Panteka: a lasting partnership" section.
+- **Owner-supplied page "business_panteka_kaduna.html".** This was a draft web page, not a source.
+  - Its 5 embedded images are AI-generated: invented signage text, a fake phone number, a Lagos sign. They were **not used**, because they are not Old Panteka.
+  - Its claims that are not in published sources were not used, e.g. stipends, the 70/30 practical/theory split, a crèche, CBN/SMEDAN loan access, NSQF Level 5 certification, and named craftsmen with years of experience.
+  - Only claims matching verified sources were reflected: the 2021 Kaduna Polytechnic MoU, NSQF registration, and the RPL pathway.
 - **News carousel.** Facts were verified from full-text articles: Blueprint 2 Sep 2026, ThisDay 30 Aug 2026, NAN 29 Aug 2025, ThisDay 18 May 2024, NBTE Compendium 2024/25, Daily Trust (training-centre status), and Daily Trust 9 Nov 2023.
   - The NBTE ICT equipment donation rests on a single report (Education Monitor News). It was confirmed by search only; the page itself was not fetched, and the date is unconfirmed.
   - The Leadership "flag-off" article was not readable (blocked by Cloudflare).
