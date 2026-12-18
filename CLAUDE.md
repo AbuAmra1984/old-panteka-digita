@@ -41,3 +41,4 @@ This format overrides the green/gold branding of the nbte-office-documents skill
   File Manager > domains > oldpantekakaduna.org.ng > public_html > delete old files > upload zip > Extract > index.html directly in public_html > delete zip > Ctrl + F5.
 - Then verify the live site (host `oldpantekakaduna.org.ng` is allowed in this environment): check it serves the new build (compare `site.css?v=` hash and changed content) and that SSL is valid for the domain.
 - Never tell the user an update is live until it has been uploaded to the hosting and checked.
+- **Always attach the fresh zip (SendUserFile) in the same reply as any website update, without being asked.** The user has asked for this explicitly.
