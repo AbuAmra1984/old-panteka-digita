@@ -52,13 +52,17 @@ const expand = s => s
   .replace(/\{\{icon:([a-z]+)(?::([^}]+))?\}\}/g, (_, n, c) => icon(n, c || ''));
 
 function page(file, active, title, desc, body) {
-  const html = `<!DOCTYPE html>
+  let html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${desc}"><meta name="author" content="Designed and developed by the National Board for Technical Education (NBTE), Kaduna">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/opiaa-logo.png">
 <link rel="stylesheet" href="assets/site.css?v=${V_CSS}"></head><body>
 ${sprite}${header(active)}<main id="main">${expand(body)}</main>${footer}</body></html>`;
+  // Version every image link by its content, so a replaced photo shows at once instead of a cached copy.
+  const imgV = u => { const f = path.join(OUT, u); return fs.existsSync(f) ? `${u}?v=${require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}` : u; };
+  html = html.replace(/(src|href)="(assets\/img\/[^"?#]+)"/g, (m, a, u) => `${a}="${imgV(u)}"`)
+             .replace(/url\((['"]?)(assets\/img\/[^'")?#]+)\1\)/g, (m, q, u) => `url(${q}${imgV(u)}${q})`);
   fs.writeFileSync(path.join(OUT, file), html);
 }
 
