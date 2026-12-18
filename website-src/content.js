@@ -43,7 +43,15 @@ const OWNER_TRADE_PHOTOS = {
 
 const PHOTOS_RAW = require('./photos');
 // Falls back to a known photo (with a build warning) if a photo key is missing.
-const PHOTOS = new Proxy(PHOTOS_RAW, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
+// Photos supplied by the Association (not from Wikimedia Commons, so not listed in the Commons credits).
+const PHOTOS_OWN = {
+  'sasasnet-1': { file: 'sasasnet-1.jpg', alt: 'Old Panteka delegates with fellow participants at the SASASNET conference, Abuja', w: 1280, h: 567 },
+  'sasasnet-2': { file: 'sasasnet-2.jpg', alt: 'Old Panteka delegates at the SASASNET 3rd Annual Regional Conference', w: 1280, h: 567 },
+  'sasasnet-3': { file: 'sasasnet-3.jpg', alt: 'Participants in a working session at the SASASNET conference, Abuja', w: 1216, h: 540 },
+  'sasasnet-4': { file: 'sasasnet-4.jpg', alt: 'Old Panteka delegates at the SASASNET conference, Abuja', w: 1280, h: 567 },
+  'sasasnet-5': { file: 'sasasnet-5.jpg', alt: 'Old Panteka delegates during a session at the SASASNET conference', w: 1216, h: 540 },
+};
+const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
 // Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
 const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '50% 30%',
   credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Umar A Muhammad</a>, CC BY-SA 4.0' };
@@ -144,6 +152,9 @@ const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
+  { date: '2026', tags: [['fg', 'Regional']], photo: 'sasasnet-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
+    title: 'Old Panteka at the SASASNET Regional Conference in Abuja',
+    text: 'Representatives of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 3rd Annual Regional Conference and Annual General Meeting of the Sub-Saharan Africa Skills and Apprenticeship Stakeholders Network (SASASNET) in Abuja, joining skills and apprenticeship stakeholders from across the region.' },
   { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'knife', outlet: 'Education Monitor News', ref: 'N3',
     title: 'NBTE equips the Panteka ICT Training Centre',
     text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
@@ -195,7 +206,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
@@ -257,7 +268,7 @@ pages.push({ file: 'media.html', active: 'media', title: 'Media | Old Panteka In
 <h1>Old Panteka in pictures</h1><p class="lead">Real photographs taken in the workshops of Old Panteka Industry.</p></div></section>
 <section class="section-tight on-dark"><div class="wrap narrow">${mediaSlider()}</div></section>
 <section class="section-tight"><div class="wrap"><div class="kicker">Gallery</div><h2>All photos</h2>
-<div class="thumbs">${[...new Set(MEDIA.concat(Object.keys(PHOTOS_RAW)))].filter(k => k !== 'hasp15').map(k => fig(k)).join('')}</div>
+<div class="thumbs">${[...new Set(MEDIA.concat(Object.keys(PHOTOS_OWN), Object.keys(PHOTOS_RAW)))].filter(k => k !== 'hasp15').map(k => fig(k)).join('')}</div>
 </div></section>`});
 
 // ---------------- ABOUT ----------------
