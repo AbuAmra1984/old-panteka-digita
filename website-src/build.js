@@ -20,10 +20,11 @@ const brand = `<a class="brand" href="index.html" aria-label="Old Panteka — ho
 
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>${icon('pin', 'icon-sm')} Old Panteka Industry · Tudun Wada, Kaduna South, Kaduna State</span><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></div></div>
+<div class="topbar"><div class="wrap"><span class="tb-loc">${icon('pin', 'icon-sm')} Old Panteka Industry · Tudun Wada, Kaduna South, Kaduna State</span><span class="tb-right"><a class="tb-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener"><img src="assets/img/nbte-logo.jpg" alt="" width="22" height="22">In partnership with <b>NBTE</b></a><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></span></div></div>
 <header class="site-header"><div class="wrap">${brand}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}</button>
 <nav class="main-nav" id="nav" aria-label="Main"><ul>${NAV.map(([k, t]) => `<li><a href="${k}.html"${k === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<a class="hdr-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener" aria-label="In partnership with the National Board for Technical Education (NBTE)"><img src="assets/img/nbte-logo.jpg" alt="NBTE logo" width="46" height="46"><span><i>In partnership with</i><b>NBTE</b></span></a>
 </div></header>`;
 }
 const footer = `<div class="pattern" aria-hidden="true"></div>
