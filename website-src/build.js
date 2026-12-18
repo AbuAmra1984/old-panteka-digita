@@ -31,7 +31,9 @@ const footer = `<div class="pattern" aria-hidden="true"></div>
 <div>${brand.replace('class="brand"', 'class="brand"')}<p><b>${DATA.ASSOC}</b><br>${DATA.CONFIG.office}<br>${DATA.CONFIG.phones.join(' · ')}<br><a href="mailto:${DATA.CONFIG.email}">${DATA.CONFIG.email}</a><br><a href="${DATA.CONFIG.youtube}" target="_blank" rel="noopener">YouTube: @oldpantekakaduna</a><br><small>${DATA.CONFIG.cac}</small><br><em class="f-motto">Motto: ${DATA.CONFIG.motto}</em></p></div>
 <div><h4>Explore</h4><ul>${NAV.slice(1, 5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}</ul></div>
 <div><h4>Industry</h4><ul>${NAV.slice(5).map(([k, t]) => `<li><a href="${k}.html">${t}</a></li>`).join('')}<li><a href="history.html#sources">Sources &amp; credits</a></li></ul></div>
-</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div></div></footer>
+</div><div class="footer-base"><span>© ${new Date().getFullYear()} Old Panteka Industrial and Artisans Association, Kaduna</span><span>First edition. Marketplace, directory and online registration are coming in the next phase.</span></div>
+<a class="nbte-sig" href="https://nbte.gov.ng" target="_blank" rel="noopener" aria-label="Designed and developed by the National Board for Technical Education (NBTE)"><img src="assets/img/nbte-logo.jpg" alt="" width="44" height="44"><span><i>Designed &amp; developed by</i><b>National Board for Technical Education</b><small>NBTE, Kaduna</small></span></a>
+</div></footer>
 <script>document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});</script>
 <script src="assets/site.js?v=${V_JS}" defer></script>`;
 
@@ -46,7 +48,7 @@ const expand = s => s
 function page(file, active, title, desc, body) {
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${desc}">
+<title>${title}</title><meta name="description" content="${desc}"><meta name="author" content="Designed and developed by the National Board for Technical Education (NBTE), Kaduna">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#0F1A2B"><link rel="icon" href="assets/img/opiaa-logo.png">
 <link rel="stylesheet" href="assets/site.css?v=${V_CSS}"></head><body>

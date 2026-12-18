@@ -523,3 +523,13 @@ p{margin:0 0 1em}
 .brand{margin-right:28px}
 .brand i{font-family:var(--font-body);font-size:.7rem;letter-spacing:0;font-weight:600}
 @media (max-width:1360px) and (min-width:1081px){.brand i{display:block;font-size:.62rem}.brand{margin-right:16px}}
+
+/* NBTE signature (footer) */
+.nbte-sig{display:flex;align-items:center;justify-content:center;gap:14px;width:fit-content;margin:28px auto 0;padding:12px 22px 12px 12px;border:1px solid rgba(184,134,11,.55);border-radius:999px;background:rgba(255,255,255,.04);text-decoration:none;transition:border-color .2s,background .2s}
+.nbte-sig:hover,.nbte-sig:focus-visible{border-color:#d4a017;background:rgba(255,255,255,.08)}
+.nbte-sig img{width:44px;height:44px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex:none}
+.nbte-sig span{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.nbte-sig i{font-style:normal;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#d4a017}
+.nbte-sig b{color:#fff;font-size:.95rem;font-weight:700}
+.nbte-sig small{color:var(--on-dark-2);font-size:.74rem}
+@media (max-width:480px){.nbte-sig{border-radius:16px;padding:12px 16px}.nbte-sig b{font-size:.85rem}}
