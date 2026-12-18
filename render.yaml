@@ -5,6 +5,31 @@ services:
     runtime: static
     buildCommand: node website-src/build.js
     staticPublishPath: ./website
+    routes:
+      - type: rewrite
+        source: /about
+        destination: /about.html
+      - type: rewrite
+        source: /activities
+        destination: /activities.html
+      - type: rewrite
+        source: /contact
+        destination: /contact.html
+      - type: rewrite
+        source: /history
+        destination: /history.html
+      - type: rewrite
+        source: /leadership
+        destination: /leadership.html
+      - type: rewrite
+        source: /media
+        destination: /media.html
+      - type: rewrite
+        source: /news
+        destination: /news.html
+      - type: rewrite
+        source: /skills
+        destination: /skills.html
     headers:
       - path: /*
         name: X-Content-Type-Options

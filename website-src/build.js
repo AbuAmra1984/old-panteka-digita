@@ -63,6 +63,8 @@ ${sprite}${header(active)}<main id="main">${expand(body)}</main>${footer}</body>
   const imgV = u => { const f = path.join(OUT, u); return fs.existsSync(f) ? `${u}?v=${require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8)}` : u; };
   html = html.replace(/(src|href)="(assets\/img\/[^"?#]+)"/g, (m, a, u) => `${a}="${imgV(u)}"`)
              .replace(/url\((['"]?)(assets\/img\/[^'")?#]+)\1\)/g, (m, q, u) => `url(${q}${imgV(u)}${q})`);
+  // Clean addresses: link to "about" instead of "about.html", and to "./" for the home page.
+  html = html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, pg, hash) => `href="${pg === 'index' ? './' : pg}${hash || ''}"`);
   fs.writeFileSync(path.join(OUT, file), html);
 }
 
