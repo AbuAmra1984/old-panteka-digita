@@ -58,7 +58,7 @@ const PHOTOS_OWN = {
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
 // Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
 const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '50% 30%',
-  credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Umar A Muhammad</a>, CC BY-SA 4.0' };
+  credit: '' };
 
 // NBTE is shown with its logo. At the Executive Secretary's request, no portrait of him is displayed.
 const NBTE_LOGO = 'nbte-logo.jpg';
@@ -359,7 +359,7 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <p>The information on this website is drawn from the published sources listed below. Figures such as numbers of shops or apprentices are as stated by the people quoted. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
 <ol class="sources">${D.order.map(id => `<li id="src-${id}">${D.refs[id][0]}${D.refs[id][1] ? ` · <a href="${D.refs[id][1]}" rel="noopener" target="_blank">${D.refs[id][1].replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>` : ''}</li>`).join('')}</ol>
 <div class="prose" id="photo-credits" style="margin-top:48px"><div class="kicker">Photo credits</div><h2>Photographs</h2>
-<p>The workshop photographs on this website were taken at Old Panteka Industry by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of HE Executive Governor Senator Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisans Association, Kaduna.</p></div>
+<p>The workshop photographs on this website were taken at Old Panteka Industry by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of HE Executive Governor Senator Uba Sani was supplied for this website. Leadership portraits were supplied by the Old Panteka Industrial and Artisans Association, Kaduna.</p></div>
 <ul class="credits-list">${Object.values(PHOTOS_RAW).filter((p, i, a) => a.findIndex(q => q.page === p.page) === i).map(p => `<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a>: ${p.artist}, ${p.lic}</li>`).join('')}</ul>
 </div></section>`});
 
