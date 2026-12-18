@@ -50,6 +50,10 @@ const PHOTOS_OWN = {
   'sasasnet-3': { file: 'sasasnet-3.jpg', alt: 'Participants in a working session at the SASASNET conference, Abuja', w: 1216, h: 540 },
   'sasasnet-4': { file: 'sasasnet-4.jpg', alt: 'Old Panteka delegates at the SASASNET conference, Abuja', w: 1280, h: 567 },
   'sasasnet-5': { file: 'sasasnet-5.jpg', alt: 'Old Panteka delegates during a session at the SASASNET conference', w: 1216, h: 540 },
+  'tetfund-1': { file: 'tetfund-1.jpg', alt: 'Old Panteka delegates at the 2nd TETFund Exhibition, Abuja', w: 1280, h: 960 },
+  'tetfund-2': { file: 'tetfund-2.jpg', alt: 'Old Panteka delegates at their exhibition stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
+  'tetfund-3': { file: 'tetfund-3.jpg', alt: 'Discussions at the Old Panteka stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
+  'tetfund-4': { file: 'tetfund-4.jpg', alt: 'Old Panteka delegates in FME-TVET Initiative vests at the 2nd TETFund Exhibition', w: 960, h: 1280 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
 // Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
@@ -152,6 +156,9 @@ const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
+  { date: '2026', tags: [['fg', 'TETFund']], photo: 'tetfund-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
+    title: 'Old Panteka exhibits at the 2nd TETFund Exhibition in Abuja',
+    text: 'Members of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 2nd TETFund Exhibition in Abuja, presenting Panteka fabrication work to visitors alongside institutions and partners in technical and vocational education.' },
   { date: '2026', tags: [['fg', 'Regional']], photo: 'sasasnet-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Old Panteka at the SASASNET Regional Conference in Abuja',
     text: 'Representatives of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 3rd Annual Regional Conference and Annual General Meeting of the Sub-Saharan Africa Skills and Apprenticeship Stakeholders Network (SASASNET) in Abuja, joining skills and apprenticeship stakeholders from across the region.' },
@@ -206,7 +213,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
