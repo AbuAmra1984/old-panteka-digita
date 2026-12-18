@@ -57,7 +57,7 @@ const PHOTOS_OWN = {
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
 // Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
-const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '50% 30%',
+const GOVERNOR = { img: 'governor-uba-sani.jpg', pos: '48% 0%',
   credit: '' };
 
 // NBTE is shown with its logo. At the Executive Secretary's request, no portrait of him is displayed.
