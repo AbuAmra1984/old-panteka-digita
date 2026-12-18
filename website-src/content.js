@@ -166,9 +166,9 @@ const stories = [
     title: 'NBTE equips the Panteka ICT Training Centre',
     text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
   { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'workers2', outlet: 'Blueprint', ref: 'R38',
-    title: 'Governor commissions new industry roads, ICT centre and clinic',
-    text: 'Governor Uba Sani commissioned the reconstructed Chechnya–Panteka Market Road, the Lemu, Enugu and Malam Madori roads, an ICT centre and an industry clinic with an ambulance: works announced when the remodelling was flagged off in 2024.',
-    quote: ['The government invested over N10 billion to enhance the Panteka project.', 'Senator Uba Sani, Executive Governor of Kaduna State'] },
+    title: 'HE Executive Governor Senator Uba Sani commissions new industry roads, ICT centre and clinic',
+    text: 'HE Executive Governor Senator Uba Sani commissioned the reconstructed Chechnya–Panteka Market Road, the Lemu, Enugu and Malam Madori roads, an ICT centre and an industry clinic with an ambulance: works announced when the remodelling was flagged off in 2024.',
+    quote: ['The government invested over N10 billion to enhance the Panteka project.', 'HE Executive Governor Senator Uba Sani'] },
   { date: '30 Aug 2026', tags: [['nbte', 'NBTE'], ['fg', 'Federal']], photo: 'hasp7', outlet: 'ThisDay', ref: 'N1',
     title: 'Kaduna\'s skills model, built with NBTE, praised nationally',
     text: 'ThisDay reports that Kaduna State\'s vocational training programme, developed in partnership with NBTE, was commended by the Vice President as Chairman of the National Council on Skills, and that the remodelled Panteka industry is expected to serve more than 38,000 artisans.' },
@@ -177,9 +177,9 @@ const stories = [
     text: 'At a meeting in Abuja, the Federal Government said it would formally recognise Panteka hubs and bring them into the National Skills Qualifications Framework. The Minister of Education announced results-based funding for every student trained at accredited centres.',
     quote: ['These informal hubs are economic treasures.', 'Prof. Idris Bugaje, Executive Secretary, NBTE'] },
   { date: '14 May 2024', tags: [['state', 'Kaduna State Govt'], ['nbte', 'NBTE']], photo: 'melt', outlet: 'ThisDay · NBTE', ref: 'R9,N2,R10',
-    title: 'Governor Uba Sani flags off the remodelling of Old Panteka Industry',
-    text: 'With the Executive Secretary of NBTE in attendance, the Governor launched the industry\'s remodelling: the State to build a clinic, fire station, public toilets, transformers, security posts, places of worship and an ICT centre, while the industry community builds the shops.',
-    quote: ['It will be the biggest technology hub in Northern Nigeria.', 'Senator Uba Sani, Executive Governor of Kaduna State'] },
+    title: 'HE Executive Governor Senator Uba Sani flags off the remodelling of Old Panteka Industry',
+    text: 'With the Executive Secretary of NBTE in attendance, HE Executive Governor Senator Uba Sani launched the industry\'s remodelling: the State to build a clinic, fire station, public toilets, transformers, security posts, places of worship and an ICT centre, while the industry community builds the shops.',
+    quote: ['It will be the biggest technology hub in Northern Nigeria.', 'HE Executive Governor Senator Uba Sani'] },
   { date: 'May 2024', tags: [['nbte', 'NBTE']], photo: 'potcover', outlet: 'ThisDay · Daily Trust', ref: 'R9,N4',
     title: 'NBTE grants Panteka the status of a full-fledged Training Centre',
     text: 'The National Board for Technical Education announced that Panteka has been granted the status of a full-fledged Training Centre, building on the industry\'s partnership with Kaduna Polytechnic.',
@@ -239,13 +239,13 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka | Made by 
 <div class="btn-row"><a class="btn" href="activities.html">See what we make ${icon('arrow')}</a><a class="btn btn-ghost" href="history.html">Our history</a></div>
 <div class="hero-ticker"><span>${icon('certificate', 'icon-sm')} NBTE-recognised Training Centre</span><span>${icon('people', 'icon-sm')} ~38,000 artisans &amp; apprentices</span></div></div>
 <div class="vips">
-<figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="Senator Uba Sani, Executive Governor of Kaduna State" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
-<figcaption><small>Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
+<figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="His Excellency, Executive Governor of Kaduna State, Senator Uba Sani" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
+<figcaption><small>His Excellency, Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
 <figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Executive Chairman</span></div>
 <figcaption><small>Executive Chairman, Old Panteka Industrial and Artisans Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Barka da zuwa · Welcome to Old Panteka</i></figcaption></figure>
 </div></div></section>
 
-<div class="motto-band"><div class="wrap"><img src="assets/img/opiaa-logo.png" alt="" width="34" height="41"><span>Motto</span><b>${CONFIG.motto}</b></div></div>
+<div class="motto-band"><div class="wrap"><div class="mb-motto"><img src="assets/img/opiaa-logo.png" alt="" width="34" height="41"><span>Motto</span><b>${CONFIG.motto}</b></div><a class="mb-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener"><img src="assets/img/nbte-logo.jpg" alt="NBTE logo" width="52" height="52"><span><i>In partnership with</i><b>National Board for Technical Education</b></span></a></div></div>
 
 <section class="section-tight"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Explore</div><h2>Discover Old Panteka</h2></div></div>
@@ -338,7 +338,7 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <p>The industry has faced hard times. On 1 December 2017 a major fire destroyed hundreds of shops.[[R28,R29]] In 2021 the industry's future came under review as part of the State's urban renewal programme, and voices including the then Rector of Kaduna Polytechnic called for it to be preserved as a heritage site.[[R26,R23]] In January 2024 a second fire affected the timber section, with no loss of life.[[R33]] Each time, the artisans rebuilt.</p>
 <figure class="split-photo" style="margin:28px 0">${fig('cast')}</figure>
 <h2>A new chapter</h2>
-<p>On 14 May 2024 Governor Uba Sani flagged off the remodelling of the industry, a joint project of the Kaduna State Government and the industry community, and NBTE granted Panteka the status of a full-fledged Training Centre.[[R9,R10,N2]] In September 2026 the Governor commissioned new industry roads, an ICT centre and a clinic.[[R38]] At the same time, the industry's informal apprenticeship tradition is being linked to national qualifications. Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning,[[R21]] and in August 2025 the Federal Government announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</p>
+<p>On 14 May 2024 HE Executive Governor Senator Uba Sani flagged off the remodelling of the industry, a joint project of the Kaduna State Government and the industry community, and NBTE granted Panteka the status of a full-fledged Training Centre.[[R9,R10,N2]] In September 2026 HE Executive Governor Senator Uba Sani commissioned new industry roads, an ICT centre and a clinic.[[R38]] At the same time, the industry's informal apprenticeship tradition is being linked to national qualifications. Panteka artisans have earned National Skills Qualifications through Recognition of Prior Learning,[[R21]] and in August 2025 the Federal Government announced plans to recognise informal training hubs such as Panteka under the Nigerian Skills Qualification Framework.[[R17]]</p>
 </div></div></section>
 
 <section class="section"><div class="wrap"><div class="kicker">Timeline</div><h2>Key moments</h2>
@@ -351,7 +351,7 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <li><time>Nov 2023</time><div><h3>Artisans earn National Skills Qualifications (Level 3)</h3><p>Through Recognition of Prior Learning with Kaduna Polytechnic. [[R16,R21]]</p></div></li>
 <li><time>2024</time><div><h3>Fire in the timber section; groundbreaking for the remodelled industry</h3><p>No lives lost in January. In May, the Kaduna State Government and the industry community begin the joint remodelling. [[R33,R9,R10]]</p></div></li>
 <li><time>2025</time><div><h3>Federal Government plans to recognise informal training hubs such as Panteka</h3><p>Under the Nigerian Skills Qualification Framework. [[R17]]</p></div></li>
-<li><time>2026</time><div><h3>Industry roads, ICT centre and clinic commissioned</h3><p>By Governor Uba Sani. [[R38]]</p></div></li>
+<li><time>2026</time><div><h3>Industry roads, ICT centre and clinic commissioned</h3><p>By HE Executive Governor Senator Uba Sani. [[R38]]</p></div></li>
 </ol></div></section>
 
 <section class="section section-white" id="sources"><div class="wrap"><div class="prose">
@@ -359,7 +359,7 @@ pages.push({ file: 'history.html', active: 'history', title: 'History | Old Pant
 <p>The information on this website is drawn from the published sources listed below. Figures such as numbers of shops or apprentices are as stated by the people quoted. If you can help us improve this history, with documents, photographs or memories, please <a href="contact.html">contact us</a>.</p></div>
 <ol class="sources">${D.order.map(id => `<li id="src-${id}">${D.refs[id][0]}${D.refs[id][1] ? ` · <a href="${D.refs[id][1]}" rel="noopener" target="_blank">${D.refs[id][1].replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>` : ''}</li>`).join('')}</ol>
 <div class="prose" id="photo-credits" style="margin-top:48px"><div class="kicker">Photo credits</div><h2>Photographs</h2>
-<p>The workshop photographs on this website were taken at Old Panteka Industry by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of Governor Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisans Association, Kaduna.</p></div>
+<p>The workshop photographs on this website were taken at Old Panteka Industry by Kambai Akau and are published on Wikimedia Commons under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. Some have been cropped or resized. The portrait of HE Executive Governor Senator Uba Sani is by Umar A Muhammad (<a href="https://commons.wikimedia.org/wiki/File:Mal_Uba_Sani.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY-SA 4.0). Leadership portraits were supplied by the Old Panteka Industrial and Artisans Association, Kaduna.</p></div>
 <ul class="credits-list">${Object.values(PHOTOS_RAW).filter((p, i, a) => a.findIndex(q => q.page === p.page) === i).map(p => `<li><a href="${p.page}" target="_blank" rel="noopener">${p.title}</a>: ${p.artist}, ${p.lic}</li>`).join('')}</ul>
 </div></section>`});
 

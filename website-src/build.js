@@ -18,13 +18,18 @@ const NAV = [
 ];
 const brand = `<a class="brand" href="index.html" aria-label="Old Panteka — home"><img src="assets/img/opiaa-logo.png" alt="Logo of the Old Panteka Industrial and Artisans Association, Kaduna" width="44" height="54"><span><b>Old Panteka</b><i>${DATA.CONFIG.motto}</i></span></a>`;
 
+// White-header partner mark: Kaduna State Government once its logo file is in place, otherwise NBTE.
+const KD_LOGO = ['kaduna-state-logo.png', 'kaduna-state-logo.jpg'].find(n => fs.existsSync(path.join(__dirname, '..', 'website', 'assets', 'img', n)));
+const HDR_PARTNER = KD_LOGO
+  ? `<a class="hdr-nbte hdr-kd" href="https://kdsg.gov.ng" target="_blank" rel="noopener" aria-label="Kaduna State Government"><img src="assets/img/${KD_LOGO}" alt="Kaduna State Government logo" width="46" height="46"><span><i>Supported by</i><b>Kaduna State Government</b></span></a>`
+  : `<a class="hdr-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener" aria-label="In partnership with the National Board for Technical Education (NBTE)"><img src="assets/img/nbte-logo.jpg" alt="NBTE logo" width="46" height="46"><span><i>In partnership with</i><b>NBTE</b></span></a>`;
 function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><span class="tb-loc">${icon('pin', 'icon-sm')} Old Panteka Industry · Tudun Wada, Kaduna South, Kaduna State</span><span class="tb-right"><a class="tb-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener"><img src="assets/img/nbte-logo.jpg" alt="" width="22" height="22">In partnership with <b>NBTE</b></a><span class="hide-sm">${icon('phone', 'icon-sm')} <a href="tel:+2348023729125">0802 372 9125</a> · <a href="mailto:oldpanteka1@gmail.com">oldpanteka1@gmail.com</a></span></span></div></div>
 <header class="site-header"><div class="wrap">${brand}
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}</button>
 <nav class="main-nav" id="nav" aria-label="Main"><ul>${NAV.map(([k, t]) => `<li><a href="${k}.html"${k === active ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
-<a class="hdr-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener" aria-label="In partnership with the National Board for Technical Education (NBTE)"><img src="assets/img/nbte-logo.jpg" alt="NBTE logo" width="46" height="46"><span><i>In partnership with</i><b>NBTE</b></span></a>
+${HDR_PARTNER}
 </div></header>`;
 }
 const footer = `<div class="pattern" aria-hidden="true"></div>
