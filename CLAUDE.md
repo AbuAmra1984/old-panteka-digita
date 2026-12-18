@@ -31,3 +31,13 @@ This format overrides the green/gold branding of the nbte-office-documents skill
 
 **Sign-off**
 - Three blank lines, then single-spaced: **Name** (bold), Designation, Department.
+
+## Old Panteka website: live hosting (standing rule)
+
+- The live site is **https://oldpantekakaduna.org.ng**, on the owner's paid hosting (control panel: cPanel/DirectAdmin, server da46.host-ww.net). **Render is temporary** (preview/backup only).
+- Pushing to GitHub updates Render only. It does **not** update the live site.
+- After **every** website change: rebuild (`node website-src/build.js`), run the page checks, commit and push, then rebuild the upload zip
+  `deliverables/oldpanteka-website.zip` (contents of `website/`, including `.htaccess`) and send it to the user with the upload steps:
+  File Manager > domains > oldpantekakaduna.org.ng > public_html > delete old files > upload zip > Extract > index.html directly in public_html > delete zip > Ctrl + F5.
+- Then verify the live site (host `oldpantekakaduna.org.ng` is allowed in this environment): check it serves the new build (compare `site.css?v=` hash and changed content) and that SSL is valid for the domain.
+- Never tell the user an update is live until it has been uploaded to the hosting and checked.
