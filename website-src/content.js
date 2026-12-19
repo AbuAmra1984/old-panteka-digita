@@ -68,6 +68,9 @@ const PHOTOS_OWN = {
   'clinic-2': { file: 'clinic-2.jpg', alt: 'Signboard of the Panteka clinic, Kaduna State Primary Health Care Board', w: 960, h: 1280 },
   'ict-1': { file: 'ict-1.jpg', alt: 'Classroom of the Panteka ICT Training Centre', w: 1280, h: 960 },
   'commission-8': { file: 'commission-8.jpg', alt: 'Presentation of an award plaque at the commissioning, Old Panteka, 2026', w: 540, h: 960 },
+  'handover-1': { file: 'handover-1.jpg', alt: 'Handing over of ICT equipment to the Panteka ICT Training Centre on behalf of the Executive Secretary, NBTE', w: 1280, h: 960 },
+  'handover-2': { file: 'handover-2.jpg', alt: 'Handover document presented with the NBTE-donated ICT equipment, Panteka ICT Training Centre', w: 960, h: 1280 },
+  'handover-3': { file: 'handover-3.jpg', alt: 'Old Panteka leaders with the ICT equipment donated by NBTE', w: 960, h: 1280 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -180,7 +183,7 @@ const stories = [
   { date: '2026', tags: [['fg', 'Regional']], photo: 'sasasnet-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Old Panteka at the SASASNET Regional Conference in Abuja',
     text: 'Representatives of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 3rd Annual Regional Conference and Annual General Meeting of the Sub-Saharan Africa Skills and Apprenticeship Stakeholders Network (SASASNET) in Abuja, joining skills and apprenticeship stakeholders from across the region.' },
-  { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'training-1', outlet: 'Education Monitor News', ref: 'N3',
+  { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'handover-1', outlet: 'Education Monitor News', ref: 'N3',
     title: 'NBTE equips the Panteka ICT Training Centre',
     text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
   { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'commission-2', outlet: 'Blueprint', ref: 'R38',
@@ -231,7 +234,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['commission-2', 'clinic-1', 'ict-1', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['commission-2', 'handover-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
