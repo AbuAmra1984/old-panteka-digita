@@ -64,6 +64,10 @@ const PHOTOS_OWN = {
   'training-2': { file: 'training-2.jpg', alt: 'Trainees in a theory class at the Panteka ICT Training Centre, TVET Initiative Programme', w: 720, h: 1280 },
   'training-3': { file: 'training-3.jpg', alt: 'Artisans attending a theory class at the Panteka ICT Training Centre, TVET Initiative Programme', w: 720, h: 1280 },
   'training-4': { file: 'training-4.jpg', alt: 'Facilitator teaching at the whiteboard in a theory class at the Panteka ICT Training Centre', w: 720, h: 1280 },
+  'clinic-1': { file: 'clinic-1.jpg', alt: 'The new Panteka clinic building on the day of its commissioning, 2026', w: 960, h: 1280 },
+  'clinic-2': { file: 'clinic-2.jpg', alt: 'Signboard of the Panteka clinic, Kaduna State Primary Health Care Board', w: 960, h: 1280 },
+  'ict-1': { file: 'ict-1.jpg', alt: 'Classroom of the Panteka ICT Training Centre', w: 1280, h: 960 },
+  'commission-8': { file: 'commission-8.jpg', alt: 'Presentation of an award plaque at the commissioning, Old Panteka, 2026', w: 540, h: 960 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -227,7 +231,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['commission-2', 'training-4', 'commission-1', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['commission-2', 'clinic-1', 'ict-1', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
