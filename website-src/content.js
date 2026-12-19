@@ -54,6 +54,13 @@ const PHOTOS_OWN = {
   'tetfund-2': { file: 'tetfund-2.jpg', alt: 'Old Panteka delegates at their exhibition stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
   'tetfund-3': { file: 'tetfund-3.jpg', alt: 'Discussions at the Old Panteka stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
   'tetfund-4': { file: 'tetfund-4.jpg', alt: 'Old Panteka delegates in FME-TVET Initiative vests at the 2nd TETFund Exhibition', w: 960, h: 1280 },
+  'commission-1': { file: 'commission-1.jpg', alt: 'Presentation of a plaque during the commissioning at Old Panteka, 2026', w: 540, h: 960 },
+  'commission-2': { file: 'commission-2.jpg', alt: 'HE Executive Governor Senator Uba Sani speaking at the commissioning of the Panteka ICT centre, clinic and roads', w: 540, h: 960 },
+  'commission-3': { file: 'commission-3.jpg', alt: 'Old Panteka leaders welcome dignitaries at the commissioning, 2026', w: 540, h: 960 },
+  'commission-4': { file: 'commission-4.jpg', alt: 'Address by Old Panteka leadership at the commissioning, 2026', w: 540, h: 960 },
+  'commission-5': { file: 'commission-5.jpg', alt: 'Arrival of guests at the commissioning, Old Panteka, 2026', w: 432, h: 960 },
+  'commission-6': { file: 'commission-6.jpg', alt: 'Old Panteka leaders greet a traditional ruler at the commissioning, 2026', w: 1280, h: 960 },
+  'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
 // Governor portrait: set img to a properly licensed photo file in website/assets/img/ (and credit), or leave '' to show a plain panel.
@@ -165,7 +172,7 @@ const stories = [
   { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'knife', outlet: 'Education Monitor News', ref: 'N3',
     title: 'NBTE equips the Panteka ICT Training Centre',
     text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
-  { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'workers2', outlet: 'Blueprint', ref: 'R38',
+  { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'commission-2', outlet: 'Blueprint', ref: 'R38',
     title: 'HE Executive Governor Senator Uba Sani commissions new industry roads, ICT centre and clinic',
     text: 'HE Executive Governor Senator Uba Sani commissioned the reconstructed Chechnya–Panteka Market Road, the Lemu, Enugu and Malam Madori roads, an ICT centre and an industry clinic with an ambulance: works announced when the remodelling was flagged off in 2024.',
     quote: ['The government invested over N10 billion to enhance the Panteka project.', 'HE Executive Governor Senator Uba Sani'] },
@@ -213,7 +220,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['commission-2', 'commission-1', 'commission-6', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
