@@ -24,11 +24,11 @@ const LEADERS = [
   { img: 'leader-03.jpg', name: 'Murtala Usman', role: 'Financial Secretary', pos: '50% 12%' },
   { img: 'leader-07.jpg', name: 'Salihu Ibrahim Babawo', role: 'Treasurer', pos: '50% 20%' },
   { img: 'leader-08.jpg', name: 'Muhammad Sani Idris', role: 'Auditor', pos: '50% 15%' },
-  { img: '', name: 'Aminu Ibrahim', role: 'Organizing Secretary' },
+  { img: 'leader-12.jpg', name: 'Aminu Ibrahim', role: 'Organising Secretary', pos: '50% 25%' },
   { img: '', name: 'Kabiru Adam', role: 'Welfare Officer' },
-  { img: '', name: 'Aliyu Ibrahim Yamagi', role: 'Youth Leader' },
+  { img: 'leader-11.jpg', name: 'Hon. Aliyu Ibrahim (Yamagi)', role: 'Youth Leader', pos: '50% 20%' },
   { img: 'leader-09.jpg', name: 'Suwaiba Muhammad', role: 'Women Leader', pos: '50% 30%' },
-  { img: '', name: 'Aliyu Abdullahi', role: 'Public Relations Officer' },
+  { img: 'leader-10.jpg', name: 'Aliyu Abdullahi', role: 'Public Relations Officer', pos: '50% 25%' },
 ];
 // OWNER PHOTOS: put a real photo of Old Panteka in website/assets/img/artisans/ and name it here.
 // It replaces the Commons photo on that trade's card (Home and Trades pages). Leave '' to keep the current photo.
@@ -60,6 +60,10 @@ const PHOTOS_OWN = {
   'commission-4': { file: 'commission-4.jpg', alt: 'Address by Old Panteka leadership at the commissioning, 2026', w: 540, h: 960 },
   'commission-5': { file: 'commission-5.jpg', alt: 'Arrival of guests at the commissioning, Old Panteka, 2026', w: 432, h: 960 },
   'commission-6': { file: 'commission-6.jpg', alt: 'Old Panteka leaders greet a traditional ruler at the commissioning, 2026', w: 1280, h: 960 },
+  'training-1': { file: 'training-1.jpg', alt: 'Facilitator speaking to trainees in a theory class at the Panteka ICT Training Centre, TVET Initiative Programme', w: 720, h: 1280 },
+  'training-2': { file: 'training-2.jpg', alt: 'Trainees in a theory class at the Panteka ICT Training Centre, TVET Initiative Programme', w: 720, h: 1280 },
+  'training-3': { file: 'training-3.jpg', alt: 'Artisans attending a theory class at the Panteka ICT Training Centre, TVET Initiative Programme', w: 720, h: 1280 },
+  'training-4': { file: 'training-4.jpg', alt: 'Facilitator teaching at the whiteboard in a theory class at the Panteka ICT Training Centre', w: 720, h: 1280 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -163,13 +167,16 @@ const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
+  { date: '2026', tags: [['nbte', 'TVET Initiative']], photo: 'training-4', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
+    title: 'TVET Initiative Programme classes hold at the Panteka ICT Training Centre',
+    text: 'Theory-based classes under the TVET Initiative Programme are holding at the Panteka ICT Training Centre, with artisans and young people from the Old Panteka Industry taking part.' },
   { date: '2026', tags: [['fg', 'TETFund']], photo: 'tetfund-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Old Panteka exhibits at the 2nd TETFund Exhibition in Abuja',
     text: 'Members of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 2nd TETFund Exhibition in Abuja, presenting Panteka fabrication work to visitors alongside institutions and partners in technical and vocational education.' },
   { date: '2026', tags: [['fg', 'Regional']], photo: 'sasasnet-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Old Panteka at the SASASNET Regional Conference in Abuja',
     text: 'Representatives of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 3rd Annual Regional Conference and Annual General Meeting of the Sub-Saharan Africa Skills and Apprenticeship Stakeholders Network (SASASNET) in Abuja, joining skills and apprenticeship stakeholders from across the region.' },
-  { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'knife', outlet: 'Education Monitor News', ref: 'N3',
+  { date: 'NBTE support', tags: [['nbte', 'NBTE']], photo: 'training-1', outlet: 'Education Monitor News', ref: 'N3',
     title: 'NBTE equips the Panteka ICT Training Centre',
     text: 'On behalf of the Executive Secretary, Prof. Idris M. Bugaje, NBTE handed over 12 all-in-one desktop computers, a 3-in-1 printer and a wireless router with six months of internet service to the Chairman of the Old Panteka Industrial and Artisans Association, Kaduna, Alhaji Nasiru Adamu, to build artisans\' digital skills and record-keeping.' },
   { date: '2 Sep 2026', tags: [['state', 'Kaduna State Govt']], photo: 'commission-2', outlet: 'Blueprint', ref: 'R38',
@@ -220,7 +227,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['commission-2', 'commission-1', 'commission-6', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['commission-2', 'training-4', 'commission-1', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
