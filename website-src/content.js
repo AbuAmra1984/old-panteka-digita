@@ -71,6 +71,12 @@ const PHOTOS_OWN = {
   'handover-1': { file: 'handover-1.jpg', alt: 'Handing over of ICT equipment to the Panteka ICT Training Centre on behalf of the Executive Secretary, NBTE', w: 1280, h: 960 },
   'handover-2': { file: 'handover-2.jpg', alt: 'Handover document presented with the NBTE-donated ICT equipment, Panteka ICT Training Centre', w: 960, h: 1280 },
   'handover-3': { file: 'handover-3.jpg', alt: 'Old Panteka leaders with the ICT equipment donated by NBTE', w: 960, h: 1280 },
+  'courtesy-1': { file: 'courtesy-1.jpg', alt: 'Association executives in a courtesy call meeting with the newly deployed Area Commander, Metro', w: 1280, h: 857 },
+  'courtesy-2': { file: 'courtesy-2.jpg', alt: 'Discussion during the courtesy call on the Area Commander, Metro', w: 1280, h: 857 },
+  'courtesy-3': { file: 'courtesy-3.jpg', alt: 'Old Panteka executives with the newly deployed Area Commander, Metro', w: 1280, h: 857 },
+  'courtesy-4': { file: 'courtesy-4.jpg', alt: 'Old Panteka executives and the Area Commander, Metro, at the end of the courtesy call', w: 1280, h: 857 },
+  'tetfund-stand-1': { file: 'tetfund-stand-1.jpg', alt: 'The Old Panteka stand at the 2026 TETFund National Research Fair Exhibition, with an oven, an incubator and a grinding machine', w: 1080, h: 813 },
+  'tetfund-stand-2': { file: 'tetfund-stand-2.jpg', alt: 'Visitors at the Old Panteka stand, 2026 TETFund National Research Fair Exhibition', w: 1080, h: 813 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -174,6 +180,9 @@ const tradeCard = (icon, t) => `<article class="trade-ph">${OWNER_TRADE_PHOTOS[t
 
 // News & milestones. "tags": state = Kaduna State Government, nbte = NBTE, fg = Federal Government.
 const stories = [
+  { date: '2 Dec 2026', tags: [['state', 'Security']], photo: 'courtesy-3', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
+    title: 'Association executives pay a courtesy call on the new Area Commander, Metro',
+    text: 'Executives of the Old Panteka Industrial and Artisans Association, Kaduna paid a courtesy call on the newly deployed Area Commander, Metro, whose command covers Panteka, to welcome him and to discuss working together for the safety of the industry and its artisans.' },
   { date: '2026', tags: [['nbte', 'TVET Initiative']], photo: 'training-4', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'TVET Initiative Programme classes hold at the Panteka ICT Training Centre',
     text: 'Theory-based classes under the TVET Initiative Programme are holding at the Panteka ICT Training Centre, with artisans and young people from the Old Panteka Industry taking part.' },
@@ -234,7 +243,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['commission-2', 'handover-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['courtesy-3', 'tetfund-stand-1', 'commission-2', 'handover-1', 'courtesy-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
