@@ -276,12 +276,12 @@ const QUICK = [
 const pages = [];
 
 // ---------------- HOME ----------------
-pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka | Made by hand. Made in Panteka.',
+pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka | Handcrafted. Made in Panteka.',
   desc: 'The digital home of Old Panteka Industry, Kaduna: history, trades, skills and the people who make it work.',
   body: (D, icon) => `
 <section class="home-hero">${bg('melt')}<div class="wrap">
 <div class="hh-text"><div class="kicker">Old Panteka Industry · Kaduna, Nigeria</div>
-<h1>Made by hand.<br><em>Made in Panteka.</em></h1>
+<h1>Handcrafted.<br><em>Made in Panteka.</em></h1><p lang="ha" style="font-size:1.2rem;font-weight:600;color:#f28c38;margin:0 0 .75rem">Barka da zuwa Old Panteka, cibiyar sana'ar hannu ta Kaduna.</p>
 <p class="lead">For more than half a century, the workshops of Old Panteka have turned scrap metal into tools, cookware, machines and spare parts, and trained generations of young Nigerians in a trade.</p>
 <div class="btn-row"><a class="btn" href="activities.html">See what we make ${icon('arrow')}</a><a class="btn btn-ghost" href="history.html">Our history</a></div>
 <div class="hero-ticker"><span>${icon('certificate', 'icon-sm')} NBTE-recognised Training Centre</span><span>${icon('people', 'icon-sm')} ~38,000 artisans &amp; apprentices</span></div></div>
