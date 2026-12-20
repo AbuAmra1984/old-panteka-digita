@@ -50,10 +50,10 @@ const PHOTOS_OWN = {
   'sasasnet-3': { file: 'sasasnet-3.jpg', alt: 'Participants in a working session at the SASASNET conference, Abuja', w: 1216, h: 540 },
   'sasasnet-4': { file: 'sasasnet-4.jpg', alt: 'Old Panteka delegates at the SASASNET conference, Abuja', w: 1280, h: 567 },
   'sasasnet-5': { file: 'sasasnet-5.jpg', alt: 'Old Panteka delegates during a session at the SASASNET conference', w: 1216, h: 540 },
-  'tetfund-1': { file: 'tetfund-1.jpg', alt: 'Old Panteka delegates at the 2nd TETFund Exhibition, Abuja', w: 1280, h: 960 },
-  'tetfund-2': { file: 'tetfund-2.jpg', alt: 'Old Panteka delegates at their exhibition stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
-  'tetfund-3': { file: 'tetfund-3.jpg', alt: 'Discussions at the Old Panteka stand, 2nd TETFund Exhibition', w: 960, h: 1280 },
-  'tetfund-4': { file: 'tetfund-4.jpg', alt: 'Old Panteka delegates in FME-TVET Initiative vests at the 2nd TETFund Exhibition', w: 960, h: 1280 },
+  'tetfund-1': { file: 'tetfund-1.jpg', alt: 'Old Panteka delegates at the 2nd TETFund Research Exhibition 2026, Abuja', w: 1280, h: 960 },
+  'tetfund-2': { file: 'tetfund-2.jpg', alt: 'Old Panteka delegates at their exhibition stand, 2nd TETFund Research Exhibition 2026', w: 960, h: 1280 },
+  'tetfund-3': { file: 'tetfund-3.jpg', alt: 'Discussions at the Old Panteka stand, 2nd TETFund Research Exhibition 2026', w: 960, h: 1280 },
+  'tetfund-4': { file: 'tetfund-4.jpg', alt: 'Old Panteka delegates in FME-TVET Initiative vests at the 2nd TETFund Research Exhibition 2026', w: 960, h: 1280 },
   'commission-1': { file: 'commission-1.jpg', alt: 'Presentation of a plaque during the commissioning at Old Panteka, 2026', w: 540, h: 960 },
   'commission-2': { file: 'commission-2.jpg', alt: 'HE Executive Governor Senator Uba Sani speaking at the commissioning of the Panteka ICT centre, clinic and roads', w: 540, h: 960 },
   'commission-3': { file: 'commission-3.jpg', alt: 'Old Panteka leaders welcome dignitaries at the commissioning, 2026', w: 540, h: 960 },
@@ -75,8 +75,20 @@ const PHOTOS_OWN = {
   'courtesy-2': { file: 'courtesy-2.jpg', alt: 'Discussion during the courtesy call on the Area Commander, Metro', w: 1280, h: 857 },
   'courtesy-3': { file: 'courtesy-3.jpg', alt: 'Old Panteka executives with the newly deployed Area Commander, Metro', w: 1280, h: 857 },
   'courtesy-4': { file: 'courtesy-4.jpg', alt: 'Old Panteka executives and the Area Commander, Metro, at the end of the courtesy call', w: 1280, h: 857 },
-  'tetfund-stand-1': { file: 'tetfund-stand-1.jpg', alt: 'The Old Panteka stand at the 2026 TETFund National Research Fair Exhibition, with an oven, an incubator and a grinding machine', w: 1080, h: 813 },
-  'tetfund-stand-2': { file: 'tetfund-stand-2.jpg', alt: 'Visitors at the Old Panteka stand, 2026 TETFund National Research Fair Exhibition', w: 1080, h: 813 },
+  'tetfund-stand-1': { file: 'tetfund-stand-1.jpg', alt: 'The Old Panteka stand at the 2nd TETFund Research Exhibition 2026, Abuja, with an oven, an incubator and a grinding machine', w: 1080, h: 813 },
+  'tetfund-stand-2': { file: 'tetfund-stand-2.jpg', alt: 'Visitors at the Old Panteka stand, 2nd TETFund Research Exhibition 2026, Abuja', w: 1080, h: 813 },
+  'liberia-1': { file: 'liberia-1.jpg', alt: 'Liberian delegates touring Old Panteka Industry with Association leaders, October 2026', w: 720, h: 960 },
+  'liberia-2': { file: 'liberia-2.jpg', alt: 'Panteka-made products presented to the Liberian delegates, October 2026', w: 720, h: 540 },
+  'liberia-3': { file: 'liberia-3.jpg', alt: 'Liberian delegates with Old Panteka Association executives and members, October 2026', w: 1280, h: 576 },
+  'made-planter': { file: 'made-planter.jpg', alt: 'Hand-pushed seed planter made at Old Panteka', w: 576, h: 1220 },
+  'made-distiller': { file: 'made-distiller.jpg', alt: 'Stainless steel distillation unit made at Old Panteka', w: 576, h: 1220 },
+  'made-grinder': { file: 'made-grinder.jpg', alt: 'Stainless steel grinding machine made at Old Panteka', w: 576, h: 1220 },
+  'made-pots': { file: 'made-pots.jpg', alt: 'Cooking pots with mechanical stirrers made at Old Panteka', w: 576, h: 1220 },
+  'made-cabinets': { file: 'made-cabinets.jpg', alt: 'Stainless steel cabinet frames being built at Old Panteka', w: 576, h: 1220 },
+  'made-thresher-1': { file: 'made-thresher-1.jpg', alt: 'Threshing machine made at Old Panteka', w: 576, h: 1220 },
+  'made-thresher-2': { file: 'made-thresher-2.jpg', alt: 'Large threshing machine made at Old Panteka', w: 576, h: 1220 },
+  'made-stoves': { file: 'made-stoves.jpg', alt: 'Gas burners and stoves made at Old Panteka', w: 1280, h: 542 },
+  'made-dryer': { file: 'made-dryer.jpg', alt: 'Drying cabinet with heating trays made at Old Panteka', w: 576, h: 1220 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -183,12 +195,15 @@ const stories = [
   { date: '2 Dec 2026', tags: [['state', 'Security']], photo: 'courtesy-3', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Association executives pay a courtesy call on the new Area Commander, Metro',
     text: 'Executives of the Old Panteka Industrial and Artisans Association, Kaduna paid a courtesy call on the newly deployed Area Commander, Metro, whose command covers Panteka, to welcome him and to discuss working together for the safety of the industry and its artisans.' },
+  { date: 'Oct 2026', tags: [['fg', 'International']], photo: 'liberia-3', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
+    title: 'Liberian delegates visit Old Panteka Industry',
+    text: 'A delegation from Liberia visited Old Panteka Industry in October 2026. Executives of the Old Panteka Industrial and Artisans Association, Kaduna took the visitors round the workshops and presented them with products made by Panteka artisans.' },
   { date: '2026', tags: [['nbte', 'TVET Initiative']], photo: 'training-4', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'TVET Initiative Programme classes hold at the Panteka ICT Training Centre',
     text: 'Theory-based classes under the TVET Initiative Programme are holding at the Panteka ICT Training Centre, with artisans and young people from the Old Panteka Industry taking part.' },
   { date: '2026', tags: [['fg', 'TETFund']], photo: 'tetfund-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
-    title: 'Old Panteka exhibits at the 2nd TETFund Exhibition in Abuja',
-    text: 'Members of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 2nd TETFund Exhibition in Abuja, presenting Panteka fabrication work to visitors alongside institutions and partners in technical and vocational education.' },
+    title: 'Old Panteka exhibits at the 2nd TETFund Research Exhibition 2026 in Abuja',
+    text: 'Members of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 2nd TETFund Research Exhibition 2026 in Abuja, presenting Panteka fabrication work, including an oven, an incubator and a grinding machine, to visitors alongside institutions and partners in technical and vocational education. The Executive Secretary of NBTE, Prof. Idris Muhammad Bugaje, visited the Panteka stand.' },
   { date: '2026', tags: [['fg', 'Regional']], photo: 'sasasnet-1', outlet: 'Old Panteka Industrial and Artisans Association', ref: 'ASSOC',
     title: 'Old Panteka at the SASASNET Regional Conference in Abuja',
     text: 'Representatives of the Old Panteka Industrial and Artisans Association, Kaduna took part in the 3rd Annual Regional Conference and Annual General Meeting of the Sub-Saharan Africa Skills and Apprenticeship Stakeholders Network (SASASNET) in Abuja, joining skills and apprenticeship stakeholders from across the region.' },
@@ -243,7 +258,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['courtesy-3', 'tetfund-stand-1', 'commission-2', 'handover-1', 'courtesy-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['courtesy-3', 'tetfund-stand-1', 'made-thresher-1', 'made-distiller', 'liberia-1', 'liberia-3', 'made-stoves', 'commission-2', 'handover-1', 'courtesy-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
