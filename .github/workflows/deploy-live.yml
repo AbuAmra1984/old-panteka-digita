@@ -39,7 +39,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./website/
-          server-dir: ./
+          server-dir: domains/oldpantekakaduna.org.ng/public_html/
 
       - name: Check the live site
         run: |
