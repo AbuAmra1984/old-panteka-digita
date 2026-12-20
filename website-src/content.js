@@ -89,6 +89,8 @@ const PHOTOS_OWN = {
   'made-thresher-2': { file: 'made-thresher-2.jpg', alt: 'Large threshing machine made at Old Panteka', w: 576, h: 1220 },
   'made-stoves': { file: 'made-stoves.jpg', alt: 'Gas burners and stoves made at Old Panteka', w: 1280, h: 542 },
   'made-dryer': { file: 'made-dryer.jpg', alt: 'Drying cabinet with heating trays made at Old Panteka', w: 576, h: 1220 },
+  'crusher-1': { file: 'crusher-1.jpg', alt: 'Stone crusher machines, painted and finished, at Old Panteka', w: 780, h: 1040 },
+  'crusher-2': { file: 'crusher-2.jpg', alt: 'Stone crusher machines being fabricated at Old Panteka', w: 720, h: 860 },
   'commission-7': { file: 'commission-7.jpg', alt: 'Old Panteka leaders and guests at the commissioning, 2026', w: 540, h: 960 },
 };
 const PHOTOS = new Proxy({ ...PHOTOS_RAW, ...PHOTOS_OWN }, { get: (o, k) => o[k] || (typeof k === 'string' && k !== 'then' ? (console.warn('Missing photo:', k), o.hasp) : undefined) });
@@ -258,7 +260,7 @@ ${s.quote ? `<blockquote>“${s.quote[0]}”<cite>${s.quote[1]}</cite></blockquo
 </div>`;
 const newsSlider = () => slider('text', 'News from Old Panteka', stories, newsSlide, (s, i) => `Story ${i + 1}: ${s.title.replace(/"/g, '')}`);
 
-const MEDIA = ['courtesy-3', 'tetfund-stand-1', 'made-thresher-1', 'made-distiller', 'liberia-1', 'liberia-3', 'made-stoves', 'commission-2', 'handover-1', 'courtesy-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
+const MEDIA = ['crusher-1', 'courtesy-3', 'tetfund-stand-1', 'made-thresher-1', 'made-distiller', 'liberia-1', 'liberia-3', 'made-stoves', 'crusher-2', 'commission-2', 'handover-1', 'courtesy-1', 'clinic-1', 'ict-1', 'handover-3', 'training-4', 'commission-1', 'clinic-2', 'commission-8', 'training-3', 'commission-6', 'training-2', 'tetfund-1', 'sasasnet-1', 'melt', 'weld', 'potcover', 'hasp7', 'pan', 'lumber', 'workers1', 'thread', 'knife', 'garage', 'carpenter', 'cast', 'mold', 'safe', 'hasp11', 'workers2', 'rod', 'bandsaw3'];
 const mediaSlide = (k, i) => { const p = PHOTOS[k]; return `<figure class="ph"><img src="assets/img/photos/${p.file}" alt="${p.alt}"${i ? ' loading="lazy"' : ''} width="${p.w}" height="${p.h}"><figcaption><b>${p.alt}</b></figcaption></figure>`; };
 const mediaSlider = (n = MEDIA.length) => slider('media', 'Photos of Old Panteka Industry', MEDIA.slice(0, n), mediaSlide, (k, i) => `Photo ${i + 1}: ${PHOTOS[k].alt}`);
 
