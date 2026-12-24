@@ -35,7 +35,9 @@ This format overrides the green/gold branding of the nbte-office-documents skill
 ## Old Panteka website: live hosting (standing rule)
 
 - The live site is **https://oldpantekakaduna.org.ng**, on the owner's paid hosting (control panel: cPanel/DirectAdmin, server da46.host-ww.net). **Render is temporary** (preview/backup only).
-- Pushing to GitHub updates Render only. It does **not** update the live site.
+- **Automatic deploy (since 24 Dec 2026):** pushing a change under `website/` to `main` runs the GitHub Action "Deploy live site" (`.github/workflows/deploy-live.yml`). It uploads `website/` over FTPS to `domains/oldpantekakaduna.org.ng/public_html/`, fixes permissions (files 644, folders 755) and checks every image on every page returns 200. FTP login is in repo secrets FTP_SERVER / FTP_USERNAME / FTP_PASSWORD (set by the owner; never ask for them).
+- After each push, watch the run (`gh run list -R AbuAmra1984/old-panteka-digita`) and only call the update live once it is green and you have checked the live site yourself.
+- Image files copied from uploads can arrive as mode 600, which the hosting serves as 403. Run `chmod -R u+rwX,go+rX website` before committing.
 - After **every** website change: rebuild (`node website-src/build.js`), run the page checks, commit and push, then rebuild the upload zip
   `deliverables/oldpanteka-website.zip` (contents of `website/`, including `.htaccess`) and send it to the user with the upload steps:
   File Manager > domains > oldpantekakaduna.org.ng > public_html > delete old files > upload zip > Extract > index.html directly in public_html > delete zip > Ctrl + F5.
