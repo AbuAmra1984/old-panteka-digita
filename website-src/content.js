@@ -285,11 +285,9 @@ pages.push({ file: 'index.html', active: 'index', title: 'Old Panteka | Handcraf
 <p class="lead">For more than half a century, the workshops of Old Panteka have turned scrap metal into tools, cookware, machines and spare parts, and trained generations of young Nigerians in a trade.</p>
 <div class="btn-row"><a class="btn" href="activities.html">See what we make ${icon('arrow')}</a><a class="btn btn-ghost" href="history.html">Our history</a></div>
 <div class="hero-ticker"><span>${icon('certificate', 'icon-sm')} NBTE-recognised Training Centre</span><span>${icon('people', 'icon-sm')} ~38,000 artisans &amp; apprentices</span></div></div>
-<div class="vips">
+<div class="vips one">
 <figure class="vip"><div class="vp"><img src="assets/img/${GOVERNOR.img}" alt="His Excellency, Executive Governor of Kaduna State, Senator Uba Sani" style="object-position:${GOVERNOR.pos}"><span class="badge green">Kaduna State</span></div>
 <figcaption><small>His Excellency, Executive Governor of Kaduna State</small><b>Senator Uba Sani</b><i>“It will be the biggest technology hub in Northern Nigeria.” [[R9]]</i></figcaption></figure>
-<figure class="vip"><div class="vp"><img src="assets/img/${LEADERS[0].img}" alt="Portrait of ${LEADERS[0].name}" style="object-position:${LEADERS[0].pos}"><span class="badge">Executive Chairman</span></div>
-<figcaption><small>Executive Chairman, Old Panteka Industrial and Artisans Association, Kaduna</small><b>${LEADERS[0].name}</b><i>Barka da zuwa · Welcome to Old Panteka</i></figcaption></figure>
 </div></div></section>
 
 <div class="motto-band"><div class="wrap"><div class="mb-motto"><img src="assets/img/opiaa-logo.png" alt="" width="34" height="41"><span>Motto</span><b>${CONFIG.motto}</b></div><a class="mb-nbte" href="https://nbte.gov.ng" target="_blank" rel="noopener"><img src="assets/img/nbte-logo.jpg" alt="NBTE logo" width="52" height="52"><span><i>In partnership with</i><b>National Board for Technical Education</b></span></a></div></div>

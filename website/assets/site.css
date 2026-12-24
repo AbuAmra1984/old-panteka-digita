@@ -592,3 +592,6 @@ p{margin:0 0 1em}
 @media (max-width:899px){.motto-band .wrap{flex-direction:column}}
 /* Kaduna State mark: full label only on very wide screens */
 @media (min-width:1500px) and (max-width:1699px){.hdr-kd span{display:none}.hdr-kd{padding:0 0 0 14px;border:0;border-left:1px solid var(--sand);border-radius:0}}
+/* Home hero: single Governor card */
+.vips.one{grid-template-columns:1fr;max-width:340px;justify-self:end;width:100%}
+@media (max-width:900px){.vips.one{justify-self:center;max-width:320px}}
